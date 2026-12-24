@@ -31,6 +31,9 @@
   document.getElementById('btn-tr').onclick = function () { setLang('tr'); };
   document.getElementById('btn-en').onclick = function () { setLang('en'); };
 
+  // iOS Safari only shows :active styles when a touch listener exists
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   setLang(saved || ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en'));

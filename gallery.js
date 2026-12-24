@@ -53,15 +53,14 @@
     var fade = Math.max(0, 1 - Math.abs(y.v) / (H * 0.6));
     bg.style.opacity = p * fade;
     cap.style.opacity = p * (fade < 1 ? Math.max(0, fade * 3 - 2) : 1);
-    var mode = calm.matches ? '' : document.documentElement.dataset.motion || '';
+    var deep = !calm.matches;
     imgs.forEach(function (im, i) {
       var f = im.f, off = i * (W + GAP) - pos.v, rel = off / (W + GAP), n = Math.min(1, Math.abs(rel));
-      var dx = off, k = 1, op = 1;
-      if (mode === 'derinlik' && rel < 0) { dx = off * 0.18; k = 1 - 0.14 * n; op = 1 - n; }        // old photo sinks back
-      else if (mode === 'erime') { dx = off * 0.14; k = 1 + 0.05 * rel; op = Math.max(0, 1 - 1.15 * n); } // photos melt into each other
+      var dx = off, k = 1, op = deep ? 1 : +(i === cur);
+      if (deep && rel < 0) { dx = off * 0.18; k = 1 - 0.14 * n; op = 1 - n; }        // old photo sinks back
       im.style.opacity = op;
       im.style.zIndex = i;
-      im.style.boxShadow = mode === 'derinlik' && rel > 0 && rel < 1 ? '0 12px 48px rgba(0,0,0,.28)' : '';
+      im.style.boxShadow = deep && rel > 0 && rel < 1 ? '0 12px 48px rgba(0,0,0,.28)' : '';
       if (i !== cur && (n >= 1 || p < 0.98)) { im.style.visibility = 'hidden'; return; }
       im.style.visibility = 'visible';
       if (i === cur) k *= 1 - Math.min(0.25, Math.abs(y.v) / H * 0.5);
@@ -185,4 +184,18 @@
     else if (e.key === 'ArrowRight') go(cur + 1, pos.vel);
   });
   addEventListener('resize', function () { if (lb.open) { measure(); pos.v = pos.to = cur * (W + GAP); draw(); } });
+
+  // the page takes a light tint from the photos of the event being read
+  var tint = { uws: '#f7e8dc', ac: '#dcedf2', rd: '#f2ead3', tj: '#e9ecee', hb: '#e4eaf6', kp: '#fbecd0' };
+  var evs = document.querySelectorAll('.ev'), wait = 0;
+  function paint() {
+    var m = innerHeight * 0.55, c = '';
+    evs.forEach(function (e) {
+      var r = e.getBoundingClientRect();
+      if (r.top < m && r.bottom > m * 0.6) c = tint[e.querySelector('.zoom').dataset.g];
+    });
+    if (c) document.body.style.setProperty('--bg', c); else document.body.style.removeProperty('--bg');
+  }
+  addEventListener('scroll', function () { if (!wait) wait = requestAnimationFrame(function () { wait = 0; paint(); }); }, { passive: true });
+  paint();
 })();

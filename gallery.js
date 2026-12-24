@@ -157,6 +157,8 @@
     d = null; pos.held = y.held = false;
     if (g.dir === 'x') {
       var from = cur, to = Math.round((pos.v + project(-vx)) / (W + GAP));
+      // a clear flick always turns one page, even if the last turn is still settling
+      if (Math.abs(vx) > 350 && vx * (g.h[g.h.length - 1].x - g.x) > 0) to = from - Math.sign(vx);
       go(Math.max(from - 1, Math.min(from + 1, to)), -vx);
     } else if (g.dir === 'y') {
       if (e.type !== 'pointercancel' && Math.abs(y.v + project(vy)) > H * 0.22) close(); else { y.vel = vy; y.to = 0; }

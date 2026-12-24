@@ -53,25 +53,27 @@
     var fade = Math.max(0, 1 - Math.abs(y.v) / (H * 0.6));
     bg.style.opacity = p * fade;
     cap.style.opacity = p * (fade < 1 ? Math.max(0, fade * 3 - 2) : 1);
+    var mode = calm.matches ? '' : document.documentElement.dataset.motion || '';
     imgs.forEach(function (im, i) {
-      var f = im.f, off = i * (W + GAP) - pos.v;
-      if (i !== cur) {
-        im.style.visibility = Math.abs(off) < W + GAP && p > 0.98 ? 'visible' : 'hidden';
-        im.style.transform = 'translate(' + (f.x + off) + 'px,' + f.y + 'px)';
-        im.style.clipPath = '';
-        return;
-      }
-      var k = 1 - Math.min(0.25, Math.abs(y.v) / H * 0.5);
-      var fx = f.x + off + f.w * (1 - k) / 2, fy = f.y + y.v + f.h * (1 - k) / 2;
+      var f = im.f, off = i * (W + GAP) - pos.v, rel = off / (W + GAP), n = Math.min(1, Math.abs(rel));
+      var dx = off, k = 1, op = 1;
+      if (mode === 'derinlik' && rel < 0) { dx = off * 0.18; k = 1 - 0.14 * n; op = 1 - n; }        // old photo sinks back
+      else if (mode === 'erime') { dx = off * 0.14; k = 1 + 0.05 * rel; op = Math.max(0, 1 - 1.15 * n); } // photos melt into each other
+      im.style.opacity = op;
+      im.style.zIndex = i;
+      im.style.boxShadow = mode === 'derinlik' && rel > 0 && rel < 1 ? '0 12px 48px rgba(0,0,0,.28)' : '';
+      if (i !== cur && (n >= 1 || p < 0.98)) { im.style.visibility = 'hidden'; return; }
       im.style.visibility = 'visible';
-      if (p >= 1) { im.style.clipPath = ''; im.style.transform = 'translate(' + fx + 'px,' + fy + 'px) scale(' + k + ')'; return; }
+      if (i === cur) k *= 1 - Math.min(0.25, Math.abs(y.v) / H * 0.5);
+      var fx = f.x + dx + f.w * (1 - k) / 2, fy = f.y + (i === cur ? y.v : 0) + f.h * (1 - k) / 2;
+      if (i !== cur || p >= 1) { im.style.clipPath = ''; im.style.transform = 'translate(' + fx + 'px,' + fy + 'px) scale(' + k + ')'; return; }
       // match the cropped photo on the page: same scale, same crop
-      var r = set[i].getBoundingClientRect(), s0 = Math.max(r.width / f.w, r.height / f.h);
-      var o = getComputedStyle(set[i].querySelector('img')).objectPosition.split(' ');
-      var ox = parseFloat(o[0]) / 100, oy = parseFloat(o[1]) / 100, ex = f.w * s0 - r.width, ey = f.h * s0 - r.height;
+      var small = set[i].querySelector('img'), r = set[i].getBoundingClientRect(), b = small.getBoundingClientRect();
+      var o = getComputedStyle(small).objectPosition.split(' '), s0 = Math.max(b.width / f.w, b.height / f.h);
+      var left = b.left - (f.w * s0 - b.width) * parseFloat(o[0]) / 100, top = b.top - (f.h * s0 - b.height) * parseFloat(o[1]) / 100;
       var q = 1 - p, s = s0 * q + k * p;
-      im.style.transform = 'translate(' + ((r.left - ex * ox) * q + fx * p) + 'px,' + ((r.top - ey * oy) * q + fy * p) + 'px) scale(' + s + ')';
-      im.style.clipPath = 'inset(' + [ey * oy, ex * (1 - ox), ey * (1 - oy), ex * ox].map(function (n) { return Math.max(0, n / s0 * q) + 'px'; }).join(' ') + ' round ' + (16 / s0 * q + 8 * p) + 'px)';
+      im.style.transform = 'translate(' + (left * q + fx * p) + 'px,' + (top * q + fy * p) + 'px) scale(' + s + ')';
+      im.style.clipPath = 'inset(' + [r.top - top, left + f.w * s0 - r.right, top + f.h * s0 - r.bottom, r.left - left].map(function (n) { return Math.max(0, n / s0 * q) + 'px'; }).join(' ') + ' round ' + (16 / s0 * q + 8 * p) + 'px)';
     });
   }
 

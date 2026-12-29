@@ -32,4 +32,20 @@
     var on = tabs.querySelector('[aria-current]');
     if (on) tabs.scrollLeft = on.offsetLeft - tabs.offsetLeft - 116;
   }
+
+  // Clips: the video loads only when its card is pressed
+  var dlg = document.getElementById('cv');
+  if (dlg && dlg.showModal) {
+    var video = dlg.querySelector('video');
+    document.querySelectorAll('.clip[data-src]').forEach(function (c) {
+      c.addEventListener('click', function () {
+        video.poster = c.querySelector('img').src;
+        video.src = c.getAttribute('data-src');
+        dlg.showModal();
+        var p = video.play(); if (p) p.catch(function () {});
+      });
+    });
+    dlg.addEventListener('click', function (e) { if (e.target !== video) dlg.close(); });
+    dlg.addEventListener('close', function () { video.pause(); video.removeAttribute('src'); video.load(); });
+  }
 })();

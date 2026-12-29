@@ -65,6 +65,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .contact-list{display:flex;flex-direction:column;gap:10px;min-width:240px}
 .contact-list a{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:var(--t2);font-weight:500;transition:border-color .2s,transform .15s}
 .contact-list .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:var(--t3);font-weight:700;color:#fff;flex-shrink:0}
+.contact-list .ic svg{display:block;width:16px;height:16px}
 @media(max-width:680px){.contact-box{grid-template-columns:1fr;padding:24px}.contact-list{min-width:0}}
 
 /* PAGE HEADER */

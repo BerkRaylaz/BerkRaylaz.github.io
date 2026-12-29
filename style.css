@@ -287,7 +287,6 @@ body.pod[data-ep="02"]{--bg:#fdf5e1}
 .ep-tabs::-webkit-scrollbar{display:none}
 .ep-tabs a{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);font-size:var(--t2);font-weight:500;text-decoration:none;white-space:nowrap}
 .ep-tabs a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
-.player{display:block;width:100%;height:152px;border:0;border-radius:14px;background:var(--panel)}
 .asks{list-style:none;max-width:680px}
 .asks li{padding:14px 0;border-bottom:1px solid var(--edge);font-size:20px;line-height:1.35;font-weight:500}
 .asks li:first-child{padding-top:0}.asks li:last-child{border-bottom:0}

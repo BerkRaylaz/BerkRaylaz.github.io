@@ -50,7 +50,8 @@
   if (calm || !('IntersectionObserver' in window)) return;
   all.forEach(function (f) { f.classList.add('wait'); });
   var row = document.getElementById('row');
-  new IntersectionObserver(function (es, io) {
+  if (window.wipeCovered) document.addEventListener('wipe:open', watch, { once: true }); else watch(); // assemble once the drop opens
+  function watch() { new IntersectionObserver(function (es, io) {
     if (!es[0].isIntersecting) return;
     io.disconnect();
     all.forEach(function (f, i) {
@@ -59,5 +60,5 @@
         setTimeout(function () { f.classList.remove('enter'); }, 1300);
       }, i * 150);
     });
-  }, { threshold: 0.2 }).observe(row);
+  }, { threshold: 0.2 }).observe(row); }
 })();

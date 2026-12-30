@@ -67,7 +67,7 @@
   function scene() {
     var frame = open.querySelector('.open-frame'), me = document.querySelector('.about .me');
     gsap.timeline({ defaults: { ease: 'none', duration: 1 },
-      scrollTrigger: { trigger: open, start: 'top 60px', end: 'bottom bottom+=70', scrub: 0.4, invalidateOnRefresh: true } })
+      scrollTrigger: { trigger: open, start: 'top top', end: 'bottom bottom+=70', scrub: 0.4, invalidateOnRefresh: true } })
       .fromTo(frame, { scale: function () { return innerWidth <= 680 ? 0.76 : 0.62; } }, { scale: 1.05, ease: 'power1.inOut', force3D: false }, 0) // force3D off keeps the name sharp
       .fromTo(open.querySelector('.open-bg'), { scale: 1.22 }, { scale: 1 }, 0)
       .to(open.querySelector('.open-hint'), { opacity: 0, duration: 0.2 }, 0);

@@ -13,26 +13,41 @@ main{flex:1;width:100%}
 a{color:inherit}
 .wrap{max-width:880px;margin:0 auto;padding:0 24px}
 
-/* NAV */
-nav{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.logo{font-family:'Archivo','Arial Narrow',sans-serif;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
-.logo span{color:var(--coral)}
-.links{display:flex;gap:8px;align-items:center;font-size:var(--t2)}
-.logo,.links a{display:flex;align-items:center;min-height:44px}
-.links a{justify-content:center;min-width:44px;padding:0 8px;text-decoration:none;color:var(--muted);transition:color .2s;position:relative}
-.links a:hover,.links a.active{color:var(--ink)}
-.links a.active::after{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:2px;background:var(--coral);border-radius:2px}
-.lang{display:flex;margin-left:4px;position:relative}
-.lang::before{content:"";position:absolute;inset:7px 0;border:1px solid var(--line);border-radius:999px;background:var(--white)}
-.lang button{position:relative;border:0;background:none;width:44px;height:44px;padding:0;font:600 13px 'Archivo',sans-serif;cursor:pointer;color:var(--muted)}
-.lang button.on{color:var(--white)}
-.lang button.on::before{content:"";position:absolute;z-index:-1;inset:8px 1px;border-radius:999px;background:var(--ink)}
-.lang button{z-index:0}
-@media(max-width:600px){.links{gap:0}.logo{font-size:20px}nav .wrap{gap:0}}
-@media(max-width:400px){nav .wrap{padding:0 12px}.links a{padding:0 6px}.links a.active::after{left:6px;right:6px}}
-@media(max-width:380px){.links a{font-size:var(--t3);padding:0 5px}.lang{margin-left:0}}
-@media(max-width:440px){.links a.hide-sm{display:none}}
+/* TOP BAR: a floating capsule. The nav itself is an invisible 88px strip that lets clicks through */
+nav.top{position:sticky;top:0;z-index:20;height:88px;padding:12px 12px 0;pointer-events:none}
+.bar{pointer-events:auto;display:flex;align-items:center;gap:6px;max-width:960px;height:64px;margin:0 auto;padding:0 10px 0 12px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(28,27,25,.1),0 1px 3px rgba(28,27,25,.08)}
+.brand{display:flex;align-items:center;margin-right:auto;min-height:44px;padding:0 10px 0 16px;text-decoration:none;color:var(--ink);font-weight:800;font-stretch:68%;font-size:28px;line-height:1;letter-spacing:-.005em}
+.brand span{color:var(--coral)}
+.links{display:flex;align-items:center;gap:4px;font-size:16px;font-weight:600}
+.links a{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:999px;text-decoration:none;color:var(--ink);transition:background-color .25s,transform .2s ease-out}
+.links a.active{background:#eceae5}
+.links a.cv{gap:10px;margin-left:6px;padding-right:6px;background:#e2dfd8}
+.cv svg{width:32px;height:32px;padding:9px;border-radius:50%;background:#fff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:background-color .25s,color .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+/* TR | EN: two halves of one switch, the dark thumb slides to the chosen side */
+.lang{position:relative;z-index:0;display:flex;margin-left:6px}
+.lang::before{content:"";position:absolute;z-index:-2;inset:0;border-radius:999px;background:#eceae5}
+.lang::after{content:"";position:absolute;z-index:-1;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+html[lang=en] .lang::after{transform:translateX(100%)}
+.lang button{width:44px;height:44px;border:0;border-radius:999px;background:none;font:600 14px 'Archivo',sans-serif;color:#55524c;cursor:pointer;transition:color .25s}
+.lang button:first-child{padding-left:4px}.lang button:last-child{padding-right:4px}
+.lang button.on{color:#fff}
+@media(prefers-reduced-motion:reduce){.lang::after{transition:none}}
+@media(hover:hover){.links a:not(.active):not(.cv):hover{background:#f4f2ee}.cv:hover svg{background:var(--ink);color:#fff;transform:rotate(45deg)}}
+@media(max-width:760px){.links a{padding:0 13px}}
+@media(max-width:640px){
+  nav.top{height:80px;padding:10px 10px 0}
+  .bar{height:58px;padding:0 8px 0 9px;gap:2px}
+  .links a.hide-sm,.cv svg{display:none}
+  .brand{padding:0 4px 0 10px;font-size:25px}
+  .links{gap:1px;font-size:14.5px}.links a{padding:0 8px}.links a.cv{margin-left:2px;padding:0 11px}
+  .lang{margin-left:3px}.lang button{width:35px}
+}
+@media(max-width:380px){.brand{font-size:21px;padding:0 2px 0 7px}.links{gap:0;font-size:13px}.links a{padding:0 5px}.links a.cv{padding:0 8px}.lang button{width:31px;font-size:12px}}
+
+/* page change: a drop closes over the page and opens on the next one (wipe.js) */
+#wipe{position:fixed;inset:0;width:100%;height:100%;z-index:9999;display:block}
+#wipe .w-fill{fill:#1c1b19;fill-rule:evenodd}
+#wipe .w-rim{fill:none;stroke:var(--coral,#ff6b4a)}
 
 /* BUTTONS */
 .btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -98,7 +113,6 @@ h2{font-family:'Archivo','Arial Narrow',sans-serif;font-weight:600;font-size:28p
 body.fun-page{
   --bg:var(--paper); --panel:rgba(255,255,255,.66); --edge:rgba(28,27,25,.12); --soft:#55524c;
   background-color:var(--bg);color:var(--ink);transition:background-color .7s ease}
-body.fun-page nav{background-color:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);transition:background-color .7s ease}
 .scribble{color:var(--muted);opacity:.75;white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding:24px 0 80px}
 @media(max-width:680px){.cards{grid-template-columns:1fr}}
@@ -180,7 +194,7 @@ html:not([lang=en]) [data-en],html[lang=en] [data-tr]{display:none!important}
 /* BEST photo gallery */
 .hero-shot{margin-top:8px;aspect-ratio:2/1}
 .hero-shot img{object-position:50% 88%}
-.ev h3[id]{scroll-margin-top:84px}
+.ev h3[id]{scroll-margin-top:104px}
 .ev+.ev,.also{margin-top:80px}
 .ev h3,.also h3{font-family:'Archivo','Arial Narrow',sans-serif;font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
 .ev .meta{margin-top:8px;font-size:var(--t2);font-weight:600;color:var(--ink)}
@@ -220,13 +234,13 @@ html:not([lang=en]) [data-en],html[lang=en] [data-tr]{display:none!important}
 @media(hover:none){.lb-a{display:none}}
 
 /* DISPLAY TYPE: narrow, heavy, larger; body stays normal width */
-h1,h2,.logo,.card h3,.ev h3,.also h3,.stat b,.imp b,.facts b{font-weight:800!important;font-stretch:68%;letter-spacing:-.005em!important}
+h1,h2,.card h3,.ev h3,.also h3,.stat b,.imp b,.facts b{font-weight:800!important;font-stretch:68%;letter-spacing:-.005em!important}
 .page-head h1,.hero h1{font-size:clamp(52px,11vw,104px);line-height:.94}
 h2,.fun-page h2{font-size:40px;line-height:1}
 .contact-box h2{margin-bottom:8px}
 .ev h3{font-size:36px;line-height:1.02}
 .card h3,.also h3{font-size:28px;line-height:1.05}
-.stat b{font-size:52px}.imp b{font-size:44px}.facts b{font-size:26px}.logo{font-size:25px}
+.stat b{font-size:52px}.imp b{font-size:44px}.facts b{font-size:26px}
 
 /* PHOTO MOTION: the photo in focus comes forward, the rest sinks back */
 @media(prefers-reduced-motion:no-preference){
@@ -244,7 +258,7 @@ h2,.fun-page h2{font-size:40px;line-height:1}
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .zoom:focus-visible{outline-offset:-3px}
-.shot,.zoom img,.lang button,.links a,.logo,.back,.pill,#lb button{transition:transform .25s ease-out,color .2s,opacity .2s}
+.shot,.zoom img,.back,.pill,#lb button{transition:transform .25s ease-out,color .2s,opacity .2s}
 .card .pill::after{content:"";position:absolute;inset:0;border-radius:20px} /* whole card opens the link */
 .card .pill{position:static}
 @media(hover:hover){
@@ -255,7 +269,7 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .card:has(.pill):hover{transform:translateY(-4px)}
   .zoom:hover img{transform:scale(1.03)}
 }
-.btn:active,.contact-list a:active,.cert:active,.shot:has(.zoom:active),.links a:active,.logo:active,.back:active,.lang button:active,#lb button:not(:disabled):active{transform:scale(.97);transition-duration:.1s}
+.btn:active,.contact-list a:active,.cert:active,.shot:has(.zoom:active),.links a:active,.back:active,.lang button:active,#lb button:not(:disabled):active{transform:scale(.97);transition-duration:.1s}
 .links a:active,.back:active,.lang button:active{opacity:.6}
 .card:has(.pill:active){transform:scale(.98);transition-duration:.1s}
 @media(prefers-reduced-motion:reduce){

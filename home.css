@@ -1,0 +1,41 @@
+/* Home page only. Shared styles are in style.css */
+:root{--settle:cubic-bezier(.22,1,.36,1)}
+
+/* HOME: opening scene. The landscape grows from a framed picture to the full screen as you scroll (motion.js) */
+.open{position:relative;padding:0;border:0}
+.open.go{height:175vh;height:175svh}
+.open-pin{position:sticky;top:60px;height:calc(100vh - 60px);height:calc(100svh - 60px);min-height:420px;overflow:hidden}
+.open-frame{position:absolute;inset:0;display:grid;place-items:center;border-radius:20px;overflow:hidden;background:#24403f;color:#fff;transform:scale(1.05)} /* 1.05: the round corners end up outside the screen */
+.open.go .open-frame{transform:scale(.62)}
+.open-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 85%}
+.open-text{position:relative;text-align:center;padding:0 20px;margin-top:-15vh}
+.open h1{display:flex;justify-content:center;gap:.2em;font-size:min(19vw,24vh,190px);line-height:.94;text-shadow:0 2px 24px rgba(0,0,0,.28)}
+@media(min-aspect-ratio:5/4){.open h1{font-size:min(12vw,26vh,220px)}}
+.open h1 .ow,.open h1 .ow>span{display:block}
+.open-role{margin-top:20px;font-size:22px;line-height:1.3;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.open-hint{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:var(--t2);font-weight:600;color:var(--muted)}
+.open:not(.go) .open-hint{display:none}
+.about{--me:184px;position:relative;z-index:1}
+.about .me{display:block;width:var(--me);height:var(--me);margin:calc(var(--me)*-.5 - 72px) 0 24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 8px var(--paper)}
+.about{padding:72px 0 48px}
+.about .loc{color:var(--muted);font-size:var(--t2)}
+.about .bio{margin-top:14px;max-width:680px;font-size:20px;line-height:1.5;color:#33312d}
+.about .bio p{margin-bottom:14px}
+.about .btns{margin-top:28px}
+@media(max-width:680px){.about{--me:136px;padding:48px 0 32px}.about .me{margin-top:calc(var(--me)*-.5 - 48px)}.open.go .open-frame{transform:scale(.76)}.about .bio{font-size:18px}.open-role{font-size:17px;margin-top:14px}}
+
+@media(prefers-reduced-motion:no-preference){
+  /* home, first visit of the session only: the framed landscape rises, then name and role */
+  .intro .open-pin{animation:in-portrait .8s .15s var(--settle) backwards}
+  .intro .open h1 .ow{overflow:hidden;padding:.1em .06em .2em;margin:-.1em -.06em -.2em}
+  .intro .open h1 .ow>span{animation:in-line .8s .3s var(--settle) backwards}
+  .intro .open h1 .ow+.ow>span{animation-delay:.38s}
+  .intro .open-role,.intro .open-hint{animation:in-text .5s .75s ease-out backwards}
+}
+@keyframes in-portrait{from{opacity:0;translate:0 40px}}
+@keyframes in-line{from{transform:translateY(125%)}}
+@keyframes in-text{from{opacity:0;transform:translateY(10px)}}
+
+/* buttons that lean towards the mouse: GSAP owns transform, so press feedback moves to scale */
+.btn.magnet{transition:box-shadow .15s}
+.btn.magnet:active{scale:.97!important}

@@ -8,39 +8,48 @@
 <meta property="og:title" content="Berk Raylaz">
 <meta property="og:description" content="Sales & Marketing | METU Sociology">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<script>
+// opening animation: first visit of the session only
+try { if (!sessionStorage.getItem('seen')) { document.documentElement.className = 'intro'; sessionStorage.setItem('seen', '1'); } } catch (e) {}
+</script>
 </head>
 <body data-page="home">
-<main class="wrap">
+<main>
 
-  <div class="cover" role="img" aria-label="Cover photo"></div>
-  <header class="hero">
-    <div class="photo">
-      <img src="photo.jpg" alt="Berk Raylaz" onerror="this.remove()">
-      <span>BR</span>
-    </div>
-    <div>
-      <h1>Berk Raylaz</h1>
-      <div class="role"><span data-tr>Satış &amp; Pazarlama · ODTÜ Sosyoloji</span><span data-en>Sales &amp; Marketing · METU Sociology</span></div>
-      <div class="loc">📍 <span data-tr>Ankara / İstanbul</span><span data-en>Ankara / Istanbul, Türkiye</span></div>
-
-      <div class="bio">
-        <div data-tr>
-          <p>Merhaba, ben Berk. ODTÜ Sosyoloji mezunuyum; insanların neyi neden satın aldığını anlamaya meraklıyım ve bu merakı satış ve pazarlamaya taşıyorum.</p>
-          <p>Son olarak Frudate'te Avrupa, BAE ve Türkiye'deki market zincirleriyle B2B satış görüşmeleri yürüttüm, pazaryeri kanallarını ve dijital pazarlamayı yönettim. Şu anda satış ve pazarlama alanında yeni fırsatlara açığım.</p>
-        </div>
-        <div data-en>
-          <p>Hi, I'm Berk. I studied Sociology at METU. I'm curious about why people buy what they buy, and I bring that curiosity to sales and marketing.</p>
-          <p>Most recently at Frudate, I led B2B sales conversations with grocery chains in Europe, the UAE and Türkiye, and ran marketplace channels and digital marketing. I'm currently open to new opportunities in sales and marketing.</p>
+  <section class="open" id="open">
+    <div class="open-pin">
+      <div class="open-frame">
+        <img class="open-bg" src="cover.jpg" alt="" width="1800" height="1216" fetchpriority="high">
+        <div class="open-text">
+          <h1><span class="ow"><span>Berk</span></span> <span class="ow"><span>Raylaz</span></span></h1>
+          <p class="open-role"><span data-tr>Satış &amp; Pazarlama · ODTÜ Sosyoloji</span><span data-en>Sales &amp; Marketing · METU Sociology</span></p>
         </div>
       </div>
-
-      <div class="btns">
-        <a class="btn dark" href="experience.html"><span data-tr>Deneyimlerim →</span><span data-en>My experience →</span></a>
-        <a class="btn light" href="cv-tr.pdf" target="_blank" rel="noopener" data-tr>CV'yi görüntüle</a>
-        <a class="btn light" href="cv-en.pdf" target="_blank" rel="noopener" data-en>View CV</a>
-      </div>
+      <div class="open-hint" aria-hidden="true"><span data-tr>Kaydır</span><span data-en>Scroll</span> ↓</div>
     </div>
-  </header>
+  </section>
+
+  <div class="wrap">
+  <div class="about">
+    <img class="me" src="photo.jpg" alt="Berk Raylaz" width="640" height="640">
+    <div class="loc">📍 <span data-tr>Ankara / İstanbul</span><span data-en>Ankara / Istanbul, Türkiye</span></div>
+  <div class="bio">
+    <div data-tr>
+      <p>Merhaba, ben Berk. ODTÜ Sosyoloji mezunuyum; insanların neyi neden satın aldığını anlamaya meraklıyım ve bu merakı satış ve pazarlamaya taşıyorum.</p>
+      <p>Son olarak Frudate'te Avrupa, BAE ve Türkiye'deki market zincirleriyle B2B satış görüşmeleri yürüttüm, pazaryeri kanallarını ve dijital pazarlamayı yönettim. Şu anda satış ve pazarlama alanında yeni fırsatlara açığım.</p>
+    </div>
+    <div data-en>
+      <p>Hi, I'm Berk. I studied Sociology at METU. I'm curious about why people buy what they buy, and I bring that curiosity to sales and marketing.</p>
+      <p>Most recently at Frudate, I led B2B sales conversations with grocery chains in Europe, the UAE and Türkiye, and ran marketplace channels and digital marketing. I'm currently open to new opportunities in sales and marketing.</p>
+    </div>
+  </div>
+  <div class="btns">
+    <a class="btn dark" href="experience.html"><span data-tr>Deneyimlerim →</span><span data-en>My experience →</span></a>
+    <a class="btn light" href="cv-tr.pdf" target="_blank" rel="noopener" data-tr>CV'yi görüntüle</a>
+    <a class="btn light" href="cv-en.pdf" target="_blank" rel="noopener" data-en>View CV</a>
+  </div>
+  </div>
 
   <div id="contact" class="contact-box rv">
     <div>
@@ -53,8 +62,10 @@
       <a href="https://instagram.com/berkrylz" target="_blank" rel="noopener"><span class="ic" style="background:radial-gradient(circle at 30% 107%,#fdf497 0 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></span>@berkrylz</a>
     </div>
   </div>
+  </div>
 
 </main>
 <script src="main.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>

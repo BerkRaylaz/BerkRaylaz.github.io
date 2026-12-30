@@ -180,6 +180,7 @@ html:not([lang=en]) [data-en],html[lang=en] [data-tr]{display:none!important}
 /* BEST photo gallery */
 .hero-shot{margin-top:8px;aspect-ratio:2/1}
 .hero-shot img{object-position:50% 88%}
+.ev h3[id]{scroll-margin-top:84px}
 .ev+.ev,.also{margin-top:80px}
 .ev h3,.also h3{font-family:'Archivo','Arial Narrow',sans-serif;font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
 .ev .meta{margin-top:8px;font-size:var(--t2);font-weight:600;color:var(--ink)}

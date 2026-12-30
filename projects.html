@@ -5,81 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Projeler · Projects — Berk Raylaz</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="folders.css">
 </head>
-<body data-page="projects" class="fun-page">
+<body data-page="projects" class="fun-page desk">
 <main class="wrap">
 
   <header class="page-head">
     <h1><span data-tr>Projeler</span><span data-en>Projects</span></h1>
-    <p><span data-tr>Gönüllü olarak yaptığım, ürettiğim ve üzerinde çalıştığım şeyler.</span><span data-en>Things I've built, made and volunteered for.</span></p>
+    <p><span data-tr>Gönüllü olarak yaptığım, ürettiğim ve üzerinde çalıştığım şeyler. <span class="hint">Bir klasöre dokun, içindekiler çıksın.</span></span><span data-en>Things I've built, made and volunteered for. <span class="hint">Tap a folder to see what's inside.</span></span></p>
+    <div class="row-nav">
+      <span class="row-n" aria-live="polite"><b id="row-i">1</b> / 4</span>
+      <button type="button" id="row-p" aria-label="Önceki / Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <button type="button" id="row-s" aria-label="Sonraki / Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+    </div>
   </header>
 
-  <div class="cards rv">
-    <div class="card c1 wide">
-      <div class="emoji">🤝</div>
-      <h3>BEST Ankara</h3>
-      <div class="meta"><span data-tr>4 yıl · 2020 – 2024</span><span data-en>4 years · 2020 – 2024</span></div>
-      <p data-tr>BEST, Avrupa genelinde mühendislik öğrencilerine eğitim, kültür ve kariyer fırsatları sunan uluslararası bir öğrenci organizasyonu. BEST Ankara ise Türkiye'deki yerel şubesi. Burada sosyal medya ekibinden başlayıp yönetim kuruluna kadar uzanan bir yolculuk yaşadım.</p>
-      <p data-en>BEST is an international student organization offering education, culture and career opportunities to engineering students across Europe; BEST Ankara is its local branch in Türkiye. My journey there went from the social media team all the way to the supervisory board.</p>
-      <ol class="tl">
-        <li>
-          <span class="tl-date"><span data-tr>2023 – 2024</span><span data-en>2023 – 2024</span></span>
-          <strong><span data-tr>Denetim Kurulu Üyesi</span><span data-en>Member of the Supervisory Board</span></strong>
-          <span data-tr>Şubenin işleyişini ve yeni yönetimi denetleyen kurulda yer aldım.</span><span data-en>Sat on the board overseeing the branch's operations and the new board.</span>
-        </li>
-        <li>
-          <span class="tl-date"><span data-tr>Ağu 2022 – Eyl 2023</span><span data-en>Aug 2022 – Sep 2023</span></span>
-          <strong><span data-tr>İK Koordinatörü · Yönetim Kurulu Üyesi</span><span data-en>HR Coordinator · Board Member</span></strong>
-          <span data-tr>7 kişilik bir çalışma grubuyla yeni üye kazanım sürecini baştan tasarladım. Üye alımı <b>%30</b> iyileşti, yeni üyelerin toplulukta kalma oranı <b>%25</b> arttı. Yenilenen mentorlukla katılım <b>%20</b> arttı, üye kaybı <b>%15</b> azaldı.</span>
-          <span data-en>Redesigned how new members join with a 7-person working group. Recruitment improved by <b>30%</b> and new-member retention rose by <b>25%</b>; renewed mentoring lifted participation by <b>20%</b> and cut dropouts by <b>15%</b>.</span>
-        </li>
-        <li>
-          <span class="tl-date"><span data-tr>Ara 2021 – Haz 2022</span><span data-en>Dec 2021 – Jun 2022</span></span>
-          <strong><span data-tr>Eğitim Koordinatörü</span><span data-en>Training Coordinator</span></strong>
-          <span data-tr>Üyelerin ihtiyaç analizini yapıp eğitim programlarını planladım. Bu dönemde dört günlük eğitim kampımız UWS'22'nin ana organizatörü oldum: 60.000 TL bütçe, sponsor görüşmeleri ve 10 kişilik gönüllü ekip.</span><span data-en>Ran needs analysis and planned training programs for members. In this period I was main organizer of UWS'22, our four-day training camp: a TRY 60,000 budget, sponsor deals and a team of 10 volunteers.</span>
-        </li>
-        <li>
-          <span class="tl-date"><span data-tr>Eyl 2020 – Eyl 2021</span><span data-en>Sep 2020 – Sep 2021</span></span>
-          <strong><span data-tr>Sosyal Medya Ekibi Üyesi</span><span data-en>Social Media Team Member</span></strong>
-          <span data-tr>İlk adım: içerik ve fotoğraf üretimi. Aynı dönemde Motivational Weekend etkinliğinin ana organizatörlüğünü yaptım.</span><span data-en>Where it started: content and photography. In the same period I was main organiser of the Motivational Weekend event.</span>
-        </li>
-      </ol>
-      <a class="pill" href="best.html"><span data-tr>Hikâyenin tamamı →</span><span data-en>The full story →</span></a>
-    </div>
-
-    <div class="card c3">
-      <div class="emoji">🎬</div>
-      <h3>@berkrylz</h3>
-      <div class="meta"><span data-tr>Reels &amp; içerik üretimi</span><span data-en>Reels &amp; content creation</span></div>
-      <p data-tr>Çekim, kurgu ve müzik seçimine kadar kendi ürettiğim kısa videolar. Sakin, ASMR tadında kahve demleme videoları favorim.</p>
-      <p data-en>Short videos I shoot, edit and score myself. My favourites are calm, ASMR-style coffee brewing clips.</p>
-      <a class="pill" href="https://instagram.com/berkrylz" target="_blank" rel="noopener"><span data-tr>İzle →</span><span data-en>Watch →</span></a>
-    </div>
-
-    <div class="card c4">
-      <div class="emoji">🎙️</div>
-      <h3>Sosyal Pilim Bitti</h3>
-      <div class="meta"><span data-tr>Podcast · ablamla birlikte</span><span data-en>Podcast · with my sister</span></div>
-      <p data-tr>Gündemi sosyoloji ve siyaset bilimi gözüyle konuştuğumuz podcast. Her pazar yeni bölüm.</p>
-      <p data-en>Our podcast on current topics through the lenses of sociology and political science. New episode every Sunday, in Turkish.</p>
-      <a class="pill" href="podcast.html"><span data-tr>Bölümlere git →</span><span data-en>See the episodes →</span></a>
-    </div>
-    <div class="card c5 wide">
-      <div class="emoji">✍️</div>
-      <h3><span data-tr>Yazılar</span><span data-en>Writing</span></h3>
-      <div class="meta"><span data-tr>LinkedIn · sosyolojik mercekten iş hayatı</span><span data-en>LinkedIn · work life through a sociological lens</span></div>
-      <p data-tr>Weber, Durkheim, Foucault ve Bauman'dan yola çıkarak iş hayatı, performans ve yapay zekâ üzerine yazıyorum.</p>
-      <p data-en>Short essays on work, performance and AI, drawing on Weber, Durkheim, Foucault and Bauman (in Turkish).</p>
-      <ul>
-        <li>Sosyolojik Mercekten İş Hayatı: Verimlilik mi, Anlam mı?</li>
-        <li>Yapay Zekâ Devrimi Sanayi Devrimine Benziyor mu?</li>
-        <li>To Be or To Perform – That Is the Real Question</li>
-      </ul>
-      <a class="pill" href="https://www.linkedin.com/in/berk-raylaz/recent-activity/all/" target="_blank" rel="noopener"><span data-tr>Oku →</span><span data-en>Read →</span></a>
-    </div>
+  <div class="row" id="row">
+    <article class="fo " style="--i:0">
+      <div class="fo-stage">
+        <div class="fo-shadow" aria-hidden="true"></div>
+        <div class="fo-back" aria-hidden="true"><i style="background-image:url(klasor/best.jpg)"></i></div>
+        <ul class="fo-files" id="klasor-0">
+        <li><a class="fi" href="best.html#ac22" style="background-image:url(klasor/ac.jpg);background-position:50% 50%"><b>AC'22 · Marmaris</b><small>2022</small></a></li>
+        <li><a class="fi" href="best.html#region-d" style="background-image:url(klasor/regiond.jpg);background-position:50% 50%"><b><span data-tr>Region D · Romanya</span><span data-en>Region D · Romania</span></b><small>2023</small></a></li>
+        <li><a class="fi" href="best.html#uws22" style="background-image:url(klasor/uws.jpg);background-position:50% 40%"><b>UWS'22 · Çıralı</b><small>2022</small></a></li>
+        </ul>
+        <div class="fo-front">
+          <div class="fo-glass"></div>
+          <svg class="fo-edge" viewBox="0 0 340 198" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 26.0L0.4 21.0L1.5 16.4L3.3 12.3L5.7 8.7L8.7 5.7L12.3 3.3L16.4 1.5L21.0 0.4L26.0 0.0L114.0 0.0L118.3 0.2L122.2 0.8L125.7 1.8L128.9 3.0L131.7 4.6L134.3 6.3L136.7 8.3L139.0 10.4L141.1 12.6L143.2 14.9L145.3 17.1L147.4 19.4L149.6 21.6L151.9 23.7L154.4 25.7L157.2 27.4L160.2 29.0L163.5 30.2L167.3 31.2L171.4 31.8L176.0 32.0L314.0 32.0L319.0 32.4L323.6 33.5L327.7 35.3L331.3 37.7L334.3 40.7L336.7 44.3L338.5 48.4L339.6 53.0L340.0 58.0L340.0 172.0L339.6 177.0L338.5 181.6L336.7 185.7L334.3 189.3L331.3 192.3L327.7 194.7L323.6 196.5L319.0 197.6L314.0 198.0L26.0 198.0L21.0 197.6L16.4 196.5L12.3 194.7L8.7 192.3L5.7 189.3L3.3 185.7L1.5 181.6L0.4 177.0L0.0 172.0Z"/></svg>
+          <button class="fo-btn" type="button" aria-expanded="false" aria-controls="klasor-0">
+            <span class="fo-name"><strong>BEST Ankara</strong><small><span data-tr>4 yıl · 2020 – 2024</span><span data-en>4 years · 2020 – 2024</span></small></span>
+            <span class="fo-key" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="fo-text">
+        <p><span data-tr>Avrupa genelindeki uluslararası öğrenci organizasyonunun Ankara şubesi. Sosyal medya ekibinden denetim kuruluna uzanan bir yolculuk.</span><span data-en>The Ankara branch of an international student organization. A journey from the social media team to the supervisory board.</span></p>
+        <a href="best.html"><span data-tr>Hikâyenin tamamı →</span><span data-en>The full story →</span></a>
+      </div>
+    </article>
+    <article class="fo " style="--i:1">
+      <div class="fo-stage">
+        <div class="fo-shadow" aria-hidden="true"></div>
+        <div class="fo-back" aria-hidden="true"><i style="background-image:url(klasor/pod.jpg)"></i></div>
+        <ul class="fo-files" id="klasor-1">
+        <li><a class="fi paper" href="https://open.spotify.com/show/4Y7husqzCcisXHZBdZL1iS" target="_blank" rel="noopener"><b><span data-tr>Spotify'da dinle</span><span data-en>Listen on Spotify</span></b><small><span data-tr>Tüm bölümler</span><span data-en>All episodes</span></small><i class="ln" aria-hidden="true"></i></a></li>
+        <li><a class="fi" href="bolum-01.html" style="background-image:url(klasor/b01.jpg);background-position:50% 50%"><b><span data-tr>Bölüm 01</span><span data-en>Episode 01</span></b><small>Elon Musk</small></a></li>
+        <li><a class="fi" href="bolum-02.html" style="background-image:url(klasor/b02.jpg);background-position:50% 50%"><b><span data-tr>Bölüm 02</span><span data-en>Episode 02</span></b><small>Avengers: Doomsday</small></a></li>
+        </ul>
+        <div class="fo-front">
+          <div class="fo-glass"></div>
+          <svg class="fo-edge" viewBox="0 0 340 198" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 26.0L0.4 21.0L1.5 16.4L3.3 12.3L5.7 8.7L8.7 5.7L12.3 3.3L16.4 1.5L21.0 0.4L26.0 0.0L114.0 0.0L118.3 0.2L122.2 0.8L125.7 1.8L128.9 3.0L131.7 4.6L134.3 6.3L136.7 8.3L139.0 10.4L141.1 12.6L143.2 14.9L145.3 17.1L147.4 19.4L149.6 21.6L151.9 23.7L154.4 25.7L157.2 27.4L160.2 29.0L163.5 30.2L167.3 31.2L171.4 31.8L176.0 32.0L314.0 32.0L319.0 32.4L323.6 33.5L327.7 35.3L331.3 37.7L334.3 40.7L336.7 44.3L338.5 48.4L339.6 53.0L340.0 58.0L340.0 172.0L339.6 177.0L338.5 181.6L336.7 185.7L334.3 189.3L331.3 192.3L327.7 194.7L323.6 196.5L319.0 197.6L314.0 198.0L26.0 198.0L21.0 197.6L16.4 196.5L12.3 194.7L8.7 192.3L5.7 189.3L3.3 185.7L1.5 181.6L0.4 177.0L0.0 172.0Z"/></svg>
+          <button class="fo-btn" type="button" aria-expanded="false" aria-controls="klasor-1">
+            <span class="fo-name"><strong>Sosyal Pilim Bitti</strong><small><span data-tr>Podcast · ablamla birlikte</span><span data-en>Podcast · with my sister</span></small></span>
+            <span class="fo-key" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="fo-text">
+        <p><span data-tr>Gündemi sosyoloji ve siyaset bilimi gözüyle konuştuğumuz podcast. Her pazar yeni bölüm.</span><span data-en>Our podcast on current topics through the lenses of sociology and political science. New episode every Sunday, in Turkish.</span></p>
+        <a href="podcast.html"><span data-tr>Bölümlere git →</span><span data-en>See the episodes →</span></a>
+      </div>
+    </article>
+    <article class="fo dark" style="--i:2">
+      <div class="fo-stage">
+        <div class="fo-shadow" aria-hidden="true"></div>
+        <div class="fo-back" aria-hidden="true"><i style="background-image:url(klasor/kahve.jpg)"></i></div>
+        <ul class="fo-files" id="klasor-2">
+        <li><a class="fi paper" href="https://instagram.com/berkrylz" target="_blank" rel="noopener"><b><span data-tr>Profil</span><span data-en>Profile</span></b><small>Instagram</small><i class="ln" aria-hidden="true"></i></a></li>
+        <li><a class="fi" href="https://instagram.com/berkrylz/reels/" target="_blank" rel="noopener" style="background-image:url(klasor/kahve.jpg);background-position:20% 90%"><b>Reels</b><small><span data-tr>Kahve · ASMR</span><span data-en>Coffee · ASMR</span></small></a></li>
+        </ul>
+        <div class="fo-front">
+          <div class="fo-glass"></div>
+          <svg class="fo-edge" viewBox="0 0 340 198" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 26.0L0.4 21.0L1.5 16.4L3.3 12.3L5.7 8.7L8.7 5.7L12.3 3.3L16.4 1.5L21.0 0.4L26.0 0.0L114.0 0.0L118.3 0.2L122.2 0.8L125.7 1.8L128.9 3.0L131.7 4.6L134.3 6.3L136.7 8.3L139.0 10.4L141.1 12.6L143.2 14.9L145.3 17.1L147.4 19.4L149.6 21.6L151.9 23.7L154.4 25.7L157.2 27.4L160.2 29.0L163.5 30.2L167.3 31.2L171.4 31.8L176.0 32.0L314.0 32.0L319.0 32.4L323.6 33.5L327.7 35.3L331.3 37.7L334.3 40.7L336.7 44.3L338.5 48.4L339.6 53.0L340.0 58.0L340.0 172.0L339.6 177.0L338.5 181.6L336.7 185.7L334.3 189.3L331.3 192.3L327.7 194.7L323.6 196.5L319.0 197.6L314.0 198.0L26.0 198.0L21.0 197.6L16.4 196.5L12.3 194.7L8.7 192.3L5.7 189.3L3.3 185.7L1.5 181.6L0.4 177.0L0.0 172.0Z"/></svg>
+          <button class="fo-btn" type="button" aria-expanded="false" aria-controls="klasor-2">
+            <span class="fo-name"><strong>@berkrylz</strong><small><span data-tr>Reels &amp; içerik üretimi</span><span data-en>Reels &amp; content creation</span></small></span>
+            <span class="fo-key" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="fo-text">
+        <p><span data-tr>Çekim, kurgu ve müzik seçimine kadar kendi ürettiğim kısa videolar. Sakin, ASMR tadında kahve demleme videoları favorim.</span><span data-en>Short videos I shoot, edit and score myself. My favourites are calm, ASMR-style coffee brewing clips.</span></p>
+        <a href="https://instagram.com/berkrylz" target="_blank" rel="noopener"><span data-tr>İzle →</span><span data-en>Watch →</span></a>
+      </div>
+    </article>
+    <article class="fo plain" style="--i:3">
+      <div class="fo-stage">
+        <div class="fo-shadow" aria-hidden="true"></div>
+        <div class="fo-back" aria-hidden="true"><i></i></div>
+        <ul class="fo-files" id="klasor-3">
+        <li><a class="fi paper" href="https://www.linkedin.com/in/berk-raylaz/recent-activity/all/" target="_blank" rel="noopener"><b>To Be or To Perform – That Is the Real Question</b><i class="ln" aria-hidden="true"></i></a></li>
+        <li><a class="fi paper" href="https://www.linkedin.com/in/berk-raylaz/recent-activity/all/" target="_blank" rel="noopener"><b>Yapay Zekâ Devrimi Sanayi Devrimine Benziyor mu?</b><i class="ln" aria-hidden="true"></i></a></li>
+        <li><a class="fi paper" href="https://www.linkedin.com/in/berk-raylaz/recent-activity/all/" target="_blank" rel="noopener"><b>Sosyolojik Mercekten İş Hayatı: Verimlilik mi, Anlam mı?</b><i class="ln" aria-hidden="true"></i></a></li>
+        </ul>
+        <div class="fo-front">
+          <div class="fo-glass"></div>
+          <svg class="fo-edge" viewBox="0 0 340 198" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 26.0L0.4 21.0L1.5 16.4L3.3 12.3L5.7 8.7L8.7 5.7L12.3 3.3L16.4 1.5L21.0 0.4L26.0 0.0L114.0 0.0L118.3 0.2L122.2 0.8L125.7 1.8L128.9 3.0L131.7 4.6L134.3 6.3L136.7 8.3L139.0 10.4L141.1 12.6L143.2 14.9L145.3 17.1L147.4 19.4L149.6 21.6L151.9 23.7L154.4 25.7L157.2 27.4L160.2 29.0L163.5 30.2L167.3 31.2L171.4 31.8L176.0 32.0L314.0 32.0L319.0 32.4L323.6 33.5L327.7 35.3L331.3 37.7L334.3 40.7L336.7 44.3L338.5 48.4L339.6 53.0L340.0 58.0L340.0 172.0L339.6 177.0L338.5 181.6L336.7 185.7L334.3 189.3L331.3 192.3L327.7 194.7L323.6 196.5L319.0 197.6L314.0 198.0L26.0 198.0L21.0 197.6L16.4 196.5L12.3 194.7L8.7 192.3L5.7 189.3L3.3 185.7L1.5 181.6L0.4 177.0L0.0 172.0Z"/></svg>
+          <button class="fo-btn" type="button" aria-expanded="false" aria-controls="klasor-3">
+            <span class="fo-name"><strong><span data-tr>Yazılar</span><span data-en>Writing</span></strong><small><span data-tr>LinkedIn · 3 yazı</span><span data-en>LinkedIn · 3 essays</span></small></span>
+            <span class="fo-key" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="fo-text">
+        <p><span data-tr>Weber, Durkheim, Foucault ve Bauman'dan yola çıkarak iş hayatı, performans ve yapay zekâ üzerine yazıyorum.</span><span data-en>Short essays on work, performance and AI, drawing on Weber, Durkheim, Foucault and Bauman (in Turkish).</span></p>
+        <a href="https://www.linkedin.com/in/berk-raylaz/recent-activity/all/" target="_blank" rel="noopener"><span data-tr>Oku →</span><span data-en>Read →</span></a>
+      </div>
+    </article>
   </div>
 
 </main>
 <script src="main.js"></script>
+<script src="folders.js"></script>
+<script src="row.js"></script>
 </body>
 </html>

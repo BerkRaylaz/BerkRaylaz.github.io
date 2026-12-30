@@ -1,0 +1,115 @@
+/* PROJECTS: frosted-glass folders on a dotted desk.
+   Look inspired by "Glassmorphism Folder Cards" by Kedhareswer Naidu (21st.dev); written from scratch for this site. */
+.desk{background-image:radial-gradient(rgba(28,27,25,.13) 1.1px,transparent 1.5px);background-size:22px 22px;background-position:50% 0}
+.folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:104px 64px;padding:88px 0 96px}
+.fo{--spring:cubic-bezier(.3,1.45,.5,1);position:relative}
+.fo.open{z-index:3}
+.fo-stage{position:relative;aspect-ratio:340/272;perspective:1100px}
+.fo-shadow{position:absolute;inset:62% 5% -3%;border-radius:50%;background:rgba(28,27,25,.42);filter:blur(22px)}
+.fo-back{position:absolute;inset:0;cursor:pointer}
+.fo-back i{position:absolute;inset:0;clip-path:polygon(0.00% 22.06%,0.11% 20.22%,0.44% 18.54%,0.96% 17.03%,1.68% 15.71%,2.57% 14.60%,3.63% 13.70%,4.83% 13.05%,6.18% 12.64%,7.65% 12.50%,41.18% 12.50%,42.45% 12.42%,43.60% 12.18%,44.62% 11.81%,45.55% 11.31%,46.38% 10.71%,47.14% 10.02%,47.84% 9.26%,48.49% 8.44%,49.11% 7.58%,49.71% 6.70%,50.29% 5.80%,50.89% 4.92%,51.51% 4.06%,52.16% 3.24%,52.86% 2.48%,53.62% 1.79%,54.45% 1.19%,55.38% 0.69%,56.40% 0.32%,57.55% 0.08%,58.82% 0.00%,92.35% 0.00%,93.82% 0.14%,95.17% 0.55%,96.37% 1.20%,97.43% 2.10%,98.32% 3.21%,99.04% 4.53%,99.56% 6.04%,99.89% 7.72%,100.00% 9.56%,100.00% 90.44%,99.89% 92.28%,99.56% 93.96%,99.04% 95.47%,98.32% 96.79%,97.43% 97.90%,96.37% 98.80%,95.17% 99.45%,93.82% 99.86%,92.35% 100.00%,7.65% 100.00%,6.18% 99.86%,4.83% 99.45%,3.63% 98.80%,2.57% 97.90%,1.68% 96.79%,0.96% 95.47%,0.44% 93.96%,0.11% 92.28%,0.00% 90.44%);background:linear-gradient(#ece8df,#d9d4c9) center/cover}
+
+/* files */
+.fo-files{list-style:none;position:absolute;inset:0;margin:0;padding:0;pointer-events:none}
+.fo-files li{position:absolute;left:9%;top:19%;width:80%;aspect-ratio:272/187;transition:transform .55s var(--spring);transition-delay:calc(var(--n)*35ms)}
+.fo-files li:nth-child(1){--n:0;transform:translate(-3%,7%) rotate(-1.5deg)}
+.fo-files li:nth-child(2){--n:1;transform:translate(2%,11%) rotate(1deg)}
+.fo-files li:nth-child(3){--n:2;transform:translate(4%,15%) rotate(-.6deg)}
+.fi{position:absolute;inset:0;overflow:hidden;border-radius:16px;background:#2a2622 center/cover;color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(28,27,25,.22),inset 0 0 0 1px rgba(255,255,255,.22);transition:transform .3s ease-out;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 15px}
+.fi::before{content:"";position:absolute;inset:0 0 auto;height:74px;background:linear-gradient(rgba(16,13,10,.86),rgba(16,13,10,.62) 45%,rgba(16,13,10,0));opacity:0;transition:opacity .3s}
+.fo.open .fi::before{opacity:1}
+.fo.plain.open li:nth-child(1){transform:translate(-9%,-74%) rotate(-5deg)}
+.fi b,.fi small{position:relative;line-height:1.25;opacity:0;transition:opacity .25s}
+.fo.open .fi b,.fo.open .fi small{opacity:1}
+.fi b{font-size:15px;font-weight:700}
+.fi small{flex:none;font-size:13px;padding-top:1px}
+.fi.paper{background:#fffdf9;color:var(--ink);box-shadow:0 6px 18px rgba(28,27,25,.18),inset 0 0 0 1px rgba(28,27,25,.07);flex-wrap:nowrap}
+.fi.paper::before{display:none}
+.fi.paper small{color:var(--muted)}
+.ln{position:absolute;left:15px;right:15px;top:58px;height:62px;background:linear-gradient(#e4dfd5,#e4dfd5) 0 0/72% 7px no-repeat,linear-gradient(#efebe3,#efebe3) 0 20px/100% 5px no-repeat,linear-gradient(#efebe3,#efebe3) 0 36px/88% 5px no-repeat,linear-gradient(#efebe3,#efebe3) 0 52px/94% 5px no-repeat}
+.fo.open .fo-files{pointer-events:auto}
+.fo.open li:nth-child(1){transform:translate(-9%,-63%) rotate(-6deg)}
+.fo.open li:nth-child(2){transform:translate(3%,-38%) rotate(1.5deg)}
+.fo.open li:nth-child(3){transform:translate(11%,-12%) rotate(5deg)}
+.fo.open li:nth-child(1):nth-last-child(2){transform:translate(-7%,-48%) rotate(-5deg)}
+.fo.open li:nth-child(2):last-child{transform:translate(8%,-16%) rotate(4deg)}
+
+/* the glass */
+.fo-front{position:absolute;left:0;right:0;bottom:0;height:72.8%;transform-origin:50% 100%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s var(--spring)}
+.fo.open .fo-front{transform:rotateX(calc(-18deg + var(--rx,0deg))) rotateY(var(--ry,0deg))}
+.fo-glass{position:absolute;inset:0;clip-path:polygon(0.00% 13.13%,0.11% 10.61%,0.44% 8.30%,0.96% 6.23%,1.68% 4.41%,2.57% 2.88%,3.63% 1.65%,4.83% 0.75%,6.18% 0.19%,7.65% 0.00%,33.53% 0.00%,34.80% 0.11%,35.95% 0.41%,36.98% 0.90%,37.91% 1.54%,38.75% 2.31%,39.51% 3.20%,40.22% 4.19%,40.88% 5.25%,41.51% 6.36%,42.12% 7.50%,42.73% 8.66%,43.35% 9.80%,44.00% 10.91%,44.68% 11.97%,45.42% 12.96%,46.23% 13.85%,47.12% 14.63%,48.10% 15.27%,49.19% 15.75%,50.41% 16.06%,51.76% 16.16%,92.35% 16.16%,93.82% 16.35%,95.17% 16.91%,96.37% 17.82%,97.43% 19.04%,98.32% 20.57%,99.04% 22.39%,99.56% 24.46%,99.89% 26.77%,100.00% 29.29%,100.00% 86.87%,99.89% 89.39%,99.56% 91.70%,99.04% 93.77%,98.32% 95.59%,97.43% 97.12%,96.37% 98.35%,95.17% 99.25%,93.82% 99.81%,92.35% 100.00%,7.65% 100.00%,6.18% 99.81%,4.83% 99.25%,3.63% 98.35%,2.57% 97.12%,1.68% 95.59%,0.96% 93.77%,0.44% 91.70%,0.11% 89.39%,0.00% 86.87%);overflow:hidden;background:#f6f1e8}
+/* the frost is a blurred copy of what lies behind (made in folders.js): backdrop-filter tears when the glass is tilted */
+.fo-blur{position:absolute;left:0;right:0;bottom:0;height:137.4%;filter:blur(15px) saturate(1.35)}
+.fo-blur>i{position:absolute;inset:-24px;background:linear-gradient(#ece8df,#d9d4c9) center/cover}
+.fo-glass::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.16),rgba(255,254,251,.7) 50%,rgba(255,254,251,.9))}
+.dark .fo-glass{background:#1b130e}
+.dark .fo-glass::after{background:linear-gradient(rgba(24,18,14,.3),rgba(20,15,12,.76) 48%,rgba(16,12,10,.92))}
+.fo-edge{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fo-edge path{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.3;vector-effect:non-scaling-stroke}
+.dark .fo-edge path{stroke:rgba(255,255,255,.3)}
+.plain .fo-edge path{stroke:#fff}
+.fo-btn{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;width:100%;padding:0 22px 22px 26px;border:0;border-radius:26px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.dark .fo-btn{color:#fff}
+.fo-name strong{display:block;font-weight:800;font-stretch:68%;font-size:32px;line-height:1.04}
+.fo-name small{display:block;margin-top:5px;font-size:14px;line-height:1.3;font-weight:500;color:#4a463f}
+.dark .fo-name small{color:#ddd3c8}
+.fo-key{position:relative;flex:none;width:54px;height:54px;border-radius:17px;background:linear-gradient(#3a3733,#12110f);box-shadow:0 8px 16px rgba(28,27,25,.3),inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(0,0,0,.4);transition:transform .2s ease-out}
+.fo-key::before,.fo-key::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px -9px;border-radius:2px;background:#fff;transition:transform .45s var(--spring)}
+.fo-key::after{transform:rotate(90deg)}
+.fo.open .fo-key::before{transform:rotate(45deg)}
+.fo.open .fo-key::after{transform:rotate(135deg)}
+.dark .fo-key,.plain .fo-key{background:linear-gradient(#fff,#e9e5dc);box-shadow:0 8px 16px rgba(28,27,25,.2),inset 0 0 0 1px rgba(28,27,25,.1)}
+.dark .fo-key::before,.dark .fo-key::after,.plain .fo-key::before,.plain .fo-key::after{background:var(--ink)}
+.fo-btn:active .fo-key{transform:scale(.92)}
+
+.fo-text{margin-top:30px;padding:0 4px}
+.fo-text p{font-size:var(--t2);color:var(--soft)}
+.fo-text a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t2);font-weight:700;text-decoration:none}
+
+@media(hover:hover){
+  .fo:not(.open) .fo-stage:hover li:nth-child(1){transform:translate(-4%,-6%) rotate(-3deg)}
+  .fo:not(.open) .fo-stage:hover li:nth-child(2){transform:translate(2%,2%) rotate(1.5deg)}
+  .fo:not(.open) .fo-stage:hover li:nth-child(3){transform:translate(5%,9%) rotate(2deg)}
+  .fi:hover{transform:translateY(-10px)}
+  .fo-text a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+/* assemble on scroll: back, files, then the glass drops in */
+.wait .fo-back,.wait .fo-files,.wait .fo-shadow{opacity:0;transform:translateY(26px)}
+.wait .fo-front{opacity:0;transform:translateY(-46px) rotateX(-30deg)}
+.wait .fo-text{opacity:0}
+.fo-back,.fo-files,.fo-shadow{transition:opacity .5s ease calc(var(--d,0)*1ms),transform .7s var(--spring) calc(var(--d,0)*1ms)}
+.enter .fo-files{--d:140}
+.enter .fo-front{transition:opacity .3s ease .3s,transform .75s var(--spring) .3s}
+.fo-text{transition:opacity .6s ease .45s}
+
+@media(max-width:680px){
+  .folders{grid-template-columns:minmax(0,1fr);gap:112px;padding-top:80px}
+  .fo-name strong{font-size:29px}
+  .fi b{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.fo *{transition:none!important}}
+.hint{display:block;margin-top:2px}
+
+/* SIDEWAYS ROW: a normal horizontal scroller, so touch, trackpad and keyboard work by themselves */
+.desk{overflow-x:clip}
+.desk .page-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px 32px;padding-bottom:0;position:relative;z-index:2}
+.desk .page-head h1{flex:1 0 100%}
+.row-nav{display:flex;align-items:center;gap:10px}
+.row-n{margin-right:8px;font-size:var(--t2);color:var(--soft);font-variant-numeric:tabular-nums}
+.row-n b{color:var(--ink)}
+.row-nav button{width:52px;height:52px;border:0;border-radius:50%;background:var(--ink);cursor:pointer;transition:transform .2s ease-out,opacity .2s}
+.row-nav button:active{transform:scale(.92)}
+.row-nav button:disabled{opacity:.22;cursor:default}
+.row-nav svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.row{--w:min(390px,78vw);--g:44px;position:relative;left:50%;width:100vw;margin-left:-50vw;display:flex;gap:var(--g);padding:110px calc(50vw - var(--w)/2) 56px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.row::-webkit-scrollbar{display:none}
+.row.free{scroll-snap-type:none}
+.row.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.row.drag *{pointer-events:none}
+.row .fo{flex:0 0 var(--w);scroll-snap-align:center;--f:0;--s:0}
+.row .fo-stage{transform:perspective(1300px) rotateY(calc(var(--s)*-16deg)) scale(calc(1 - var(--f)*.15));transform-origin:50% 100%}
+.row .fo-text{opacity:calc(1 - var(--f)*1.25);transition:none}
+.row .wait .fo-text{opacity:0}
+.row .fo:not(.now) .fo-text{pointer-events:none}
+@media(max-width:680px){.row{--g:20px;padding-top:104px}.row-nav button{width:48px;height:48px}}
+.desk .page-head p{margin-top:0}

@@ -77,3 +77,7 @@
 :root[data-theme] body .btn.dark{background:var(--pop);color:var(--deep)}
 :root[data-theme] .row-nav button{background:var(--pop)}
 :root[data-theme] .boxed .oc .oc-t{width:auto;left:auto;right:auto;translate:none}
+
+/* the full-width bands never make the page scroll sideways (visible scrollbars, e.g. Windows) */
+:root[data-theme]{overflow-x:clip}
+:root[data-theme] body[data-page=home] main{overflow-x:clip}

@@ -1,0 +1,79 @@
+/* AQUA: pages with data-theme="aqua" on <html>. Experience has no such attribute and stays light. */
+:root[data-theme=aqua]{--d-bg:#0a383d;--d-up:#154f55;--d-accent:#ff8d6e;--d-b1:#2c9299;--d-b2:#85ced1;--d-b3:#c9f0ee;--d-s1:#85ced1;--d-s2:#ff8d6e;--d-s3:#ffd98a;--d-wipe:#041d20}
+
+:root[data-theme] #wipe .w-fill{fill:var(--d-wipe)}
+:root[data-theme] #wipe .w-rim{stroke:var(--d-accent)}
+:root[data-theme] body{--ink:#fbf4ea;--paper:var(--d-bg);--bg:var(--d-bg);--white:var(--d-up);--soft:rgba(251,244,234,.84);--muted:rgba(251,244,234,.74);--line:rgba(251,244,234,.17);--edge:rgba(251,244,234,.17);--panel:rgba(251,244,234,.08);--coral:var(--d-accent);--accent:var(--d-accent);color-scheme:dark}
+/* things that stay light keep dark text */
+:root[data-theme] body :is(.fo-stage,.oc-t,.card){--ink:#1c1b19;--muted:#6b6862;--soft:#55524c;color:var(--ink)}
+/* menu */
+:root[data-theme] body .bar{background:color-mix(in srgb,var(--d-up) 94%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 0 0 1px rgba(251,244,234,.1)}
+:root[data-theme] body .links a.active{background:rgba(251,244,234,.14)}
+:root[data-theme] body .links a.cv{background:rgba(251,244,234,.18)}
+:root[data-theme] body .cv svg{background:var(--ink);color:var(--d-bg)}
+:root[data-theme] body .lang::before{background:rgba(251,244,234,.12)}
+:root[data-theme] body .lang button{color:var(--soft)}
+:root[data-theme] body .lang button.on{color:var(--d-bg)}
+@media(hover:hover){:root[data-theme] body .links a:not(.active):not(.cv):hover{background:rgba(251,244,234,.08)}}
+/* home */
+:root[data-theme] .or-title p{color:rgba(251,244,234,.92)}
+:root[data-theme] .or-title :is(h1,p){text-shadow:0 0 .35em color-mix(in srgb,var(--d-bg) 55%,transparent)}
+:root[data-theme] .or-down svg{color:var(--d-bg)}
+:root[data-theme] .or-pause svg{background:var(--d-up);color:var(--ink)}
+:root[data-theme] .oc-in{box-shadow:0 16px 36px rgba(0,0,0,.38)}
+:root[data-theme] .about .bio{color:var(--ink)}
+:root[data-theme] .or-ink path:nth-of-type(1){--c:var(--d-s1)!important}
+:root[data-theme] .or-ink path:nth-of-type(2){--c:var(--d-s2)!important}
+:root[data-theme] .or-ink path:nth-of-type(3){--c:var(--d-s1)!important}
+:root[data-theme] .or-ink path:nth-of-type(n+4){--c:var(--d-s3)!important}
+/* other pages */
+:root[data-theme] body .btn.dark{color:var(--d-bg)}
+:root[data-theme] body .job ul,:root[data-theme] body .cert-body p{color:rgba(251,244,234,.88)}
+:root[data-theme] .desk{background-image:radial-gradient(rgba(251,244,234,.13) 1.1px,transparent 1.5px)}
+:root[data-theme] .fo-shadow{background:rgba(0,0,0,.6)}
+:root[data-theme] .row-nav svg{stroke:var(--d-bg)}
+
+/* 60 / 30 / 10: deep aqua ground, Aqua Splash surfaces, one loud accent */
+:root[data-theme=aqua]{--aqua:#85ced1;--deep:#05282c;--pop:#e4ff3a;--d-accent:var(--pop);--d-s1:var(--aqua);--d-s2:var(--pop);--d-s3:var(--aqua);--d-b1:#3fa3a9;--d-b2:#85ced1;--d-b3:#85ced1;--d-drop:133,206,209}
+/* 30: menu, About, contact */
+:root[data-theme=aqua] body .bar{--ink:var(--deep);--soft:var(--deep);--coral:var(--deep);background:var(--aqua);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+:root[data-theme=aqua] body .links a.active,:root[data-theme=aqua] body .lang::before{background:rgba(5,40,44,.13)}
+:root[data-theme=aqua] body .links a.cv{background:var(--pop)}
+:root[data-theme=aqua] body .cv svg{background:var(--deep);color:var(--pop)}
+:root[data-theme=aqua] body .lang button.on{color:var(--aqua)}
+@media(hover:hover){:root[data-theme=aqua] body .links a:not(.active):not(.cv):hover{background:rgba(5,40,44,.08)}}
+:root[data-theme=aqua] .about{--ink:var(--deep);--muted:#0d4349;color:var(--deep);background:var(--aqua);box-shadow:0 0 0 100vmax var(--aqua);clip-path:inset(0 -100vmax);padding-bottom:72px;margin-bottom:56px}
+:root[data-theme=aqua] .about .bio{color:var(--deep)}
+:root[data-theme=aqua] .about .me{box-shadow:0 0 0 6px var(--pop)}
+:root[data-theme=aqua] body .about .btn.dark{background:var(--deep);color:var(--pop)}
+:root[data-theme=aqua] .or-ink path:nth-of-type(4){--c:var(--pop)!important}
+/* 10: the role as a marker stroke, the dot, the labels */
+:root[data-theme=aqua] .or-title p{color:#fbf4ea}
+.or-title mark{background:var(--pop,#e4ff3a);color:var(--deep,#05282c);padding:.12em .42em .16em;border-radius:.32em;margin-right:.1em;text-shadow:none;font-weight:700}
+:root[data-theme=aqua] .oc.lbl .oc-t{background:var(--pop)}
+:root[data-theme=aqua] .oc-t small{color:#33403a}
+:root[data-theme=aqua] .or-down svg{background:var(--pop);color:var(--deep)}
+.or-drop{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;opacity:0}
+/* photos in thin frames: the caption opens under the photo only while it is pointed at */
+.boxed .oc-in{height:auto;padding:6px;border-radius:17px;background:#062a2e;box-shadow:0 16px 36px rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(133,206,209,.38);transform-origin:50% calc(var(--ph)/2 + 6px)}
+.boxed .oc img{height:var(--ph);border-radius:12px}
+:root[data-theme] .boxed .oc .oc-t{position:static;display:grid;grid-template-rows:0fr;padding:0;background:none;color:#fbf4ea;text-align:center;opacity:0;transform:none;transition:grid-template-rows .3s cubic-bezier(.3,1.2,.5,1),opacity .2s}
+.boxed .oc-c{display:block;min-height:0;overflow:hidden}
+:root[data-theme] .boxed .oc:is(.on,:focus-visible) .oc-t{grid-template-rows:1fr;opacity:1}
+:root[data-theme] .boxed .oc-t b{display:block;margin-top:6px;padding:2px 4px;border-radius:5px;font-size:12.5px;line-height:1.25;background:linear-gradient(var(--pop),var(--pop)) 50% 50%/0 100% no-repeat;color:#fbf4ea;transition:background-size .3s ease-out .08s,color .15s .1s}
+:root[data-theme] .boxed .oc-t small{display:block;margin:2px 0 3px;font-size:11px;line-height:1.25;color:#b9e2e3}
+:root[data-theme] .boxed .oc:is(.on,:focus-visible) .oc-t b{background-size:100% 100%;color:var(--deep)}
+.oc-edge{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.oc-edge rect{fill:none;stroke:var(--pop);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:26 74;transition:stroke-dashoffset .28s ease-out}
+.boxed .oc:is(.on,:focus-visible) .oc-in{transform:translateY(var(--lift,0px)) rotate(var(--back)) scale(1.24)}
+@media(max-width:680px){.boxed .oc-in{padding:4px;border-radius:13px;transform-origin:50% calc(var(--ph)/2 + 4px)}.boxed .oc img{border-radius:9px}.boxed .oc:is(.on,:focus-visible) .oc-in{transform:translateY(var(--lift,0px)) rotate(var(--back)) scale(1.45)}}
+/* the drop on the other pages runs behind the content */
+.drop-page{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
+.about .or-drop{left:50%;width:100vw;transform:translateX(-50%);z-index:-1}
+/* podcast pages */
+:root[data-theme] :is(.epi,.ep-tabs a:not([aria-current])){background:var(--d-up);color:var(--ink)}
+:root[data-theme] .ep-tabs a[aria-current]{background:var(--pop);color:var(--deep)}
+:root[data-theme] :is(.epi .more,.fo-text a,.row-n b){color:var(--pop)}
+:root[data-theme] body .btn.dark{background:var(--pop);color:var(--deep)}
+:root[data-theme] .row-nav button{background:var(--pop)}
+:root[data-theme] .boxed .oc .oc-t{width:auto;left:auto;right:auto;translate:none}

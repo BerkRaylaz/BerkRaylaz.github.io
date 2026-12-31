@@ -46,8 +46,8 @@ html[lang=en] .lang::after{transform:translateX(100%)}
 
 /* page change: a drop closes over the page and opens on the next one (wipe.js) */
 #wipe{position:fixed;inset:0;width:100%;height:100%;z-index:9999;display:block}
-#wipe .w-fill{fill:#1c1b19;fill-rule:evenodd}
-#wipe .w-rim{fill:none;stroke:var(--coral,#ff6b4a)}
+#wipe .w-fill{fill:#041d20;fill-rule:evenodd}
+#wipe .w-rim{fill:none;stroke:#e4ff3a}
 
 /* BUTTONS */
 .btns{display:flex;gap:12px;flex-wrap:wrap}

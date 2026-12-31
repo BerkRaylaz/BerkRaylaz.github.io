@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html data-theme="aqua" lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,32 +7,44 @@
 <meta name="description" content="Berk Raylaz — Sales & Marketing | METU Sociology">
 <meta property="og:title" content="Berk Raylaz">
 <meta property="og:description" content="Sales & Marketing | METU Sociology">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css">
-<script>
-// opening animation: first visit of the session only
-try { if (!sessionStorage.getItem('seen')) { document.documentElement.className = 'intro'; sessionStorage.setItem('seen', '1'); } } catch (e) {}
-</script>
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="home.css?v=5">
+<link rel="stylesheet" href="theme.css">
 <script src="wipe.js"></script>
 </head>
 <body data-page="home">
 <main>
 
-  <section class="open" id="open">
-    <div class="open-pin">
-      <div class="open-frame">
-        <img class="open-bg" src="cover.jpg" alt="" width="1800" height="1216" fetchpriority="high">
-        <div class="open-text">
-          <h1><span class="ow"><span>Berk</span></span> <span class="ow"><span>Raylaz</span></span></h1>
-          <p class="open-role"><span data-tr>Satış &amp; Pazarlama · ODTÜ Sosyoloji</span><span data-en>Sales &amp; Marketing · METU Sociology</span></p>
-        </div>
-      </div>
-      <div class="open-hint" aria-hidden="true"><span data-tr>Kaydır</span><span data-en>Scroll</span> ↓</div>
+  <section class="orbit ink boxed" id="orbit">
+    <svg class="or-ink" viewBox="0 0 1000 440" aria-hidden="true">
+      <path style="--c:#2f7f94;--n:0" d="M262 122C240 62 158 62 134 138c-24 78 0 176 62 172 34-3 48-28 52-52"/>
+      <path style="--c:#ff6b4a;--n:1" d="M176 288c80-12 160-18 244-20M198 304c30-5 58-7 88-8"/>
+      <path style="--c:#2f7f94;--n:2" d="M812 92c48 32 56 84 30 122"/>
+      <path class="or-curl" style="--c:#ff6b4a;--n:3" d="M700 338c44 22 108 8 120-28 7-22-22-30-28-8-8 34 58 34 98-6"/>
+      <path style="--c:#ff6b4a;--n:3" d="M520 70v52M497 83l46 26M543 83l-46 26"/>
+    </svg>
+    <div class="or-title">
+      <h1>Berk Raylaz<i>.</i></h1>
+      <p><span data-tr><mark>Satış &amp; Pazarlama</mark> ODTÜ Sosyoloji</span><span data-en><mark>Sales &amp; Marketing</mark> METU Sociology</span></p>
     </div>
+    <div class="or-ring">
+      <a class="oc" href="#about" data-w="250" data-h="311" data-r="-4"><span class="oc-in"><img src="giris/portre.jpg" alt="" width="500" height="622"><span class="oc-t"><span class="oc-c"><b><span data-tr>Hakkımda</span><span data-en>About me</span></b><small><span data-tr>Merhaba, ben Berk</span><span data-en>Hi, I'm Berk</span></small></span></span></span></a>
+      <a class="oc" href="best.html" data-w="290" data-h="205" data-r="3"><span class="oc-in"><img src="giris/amfi.jpg" alt="" width="580" height="410"><span class="oc-t"><span class="oc-c"><b>BEST Ankara</b><small><span data-tr>Dolu amfi, 2023</span><span data-en>A full lecture hall, 2023</span></small></span></span></span></a>
+      <a class="oc" href="podcast.html" data-w="195" data-h="195" data-r="-3"><span class="oc-in"><img src="giris/podcast.jpg" alt="" width="390" height="390"><span class="oc-t"><span class="oc-c"><b>Sosyal Pilim Bitti</b><small><span data-tr>Ablamla podcast</span><span data-en>Podcast with my sister</span></small></span></span></span></a>
+      <a class="oc" href="experience.html" data-w="185" data-h="245" data-r="4"><span class="oc-in"><img src="giris/frudate-chill.jpg" alt="" width="370" height="490"><span class="oc-t"><span class="oc-c"><b>Frudate, 2025–26</b><small><span data-tr>Pazarlama ve Satış Uzmanı</span><span data-en>Marketing &amp; Sales Specialist</span></small></span></span></span></a>
+      <a class="oc" href="best.html" data-w="290" data-h="199" data-r="-3"><span class="oc-in"><img src="giris/egitim.jpg" alt="" width="580" height="398"><span class="oc-t"><span class="oc-c"><b>BEST Ankara</b><small><span data-tr>İK eğitimi verirken, 2024</span><span data-en>Giving HR training, 2024</span></small></span></span></span></a>
+      <a class="oc" href="#about" data-w="270" data-h="252" data-r="4"><span class="oc-in"><img src="giris/mezuniyet.jpg" alt="" width="540" height="504"><span class="oc-t"><span class="oc-c"><b><span data-tr>ODTÜ Sosyoloji</span><span data-en>METU Sociology</span></b><small><span data-tr>Mezuniyet</span><span data-en>Graduation</span></small></span></span></span></a>
+      <a class="oc" href="https://www.instagram.com/reel/DQ04P8IDNtn/" target="_blank" rel="noopener" data-w="300" data-h="239" data-r="-4"><span class="oc-in"><img src="giris/kapadokya.jpg" alt="" width="600" height="478"><span class="oc-t"><span class="oc-c"><b>@berkrylz</b><small><span data-tr>Fotoğraf ve video</span><span data-en>Photo and video</span></small></span></span></span></a>
+      <a class="oc" href="best.html" data-w="305" data-h="215" data-r="3"><span class="oc-in"><img src="giris/tanisma.jpg" alt="" width="610" height="430"><span class="oc-t"><span class="oc-c"><b>BEST Ankara</b><small><span data-tr>Tanışma toplantısı, 2023</span><span data-en>Welcome meeting, 2023</span></small></span></span></span></a>
+      <a class="oc" href="podcast.html" data-w="200" data-h="249" data-r="4"><span class="oc-in"><img src="giris/podcast-dogus.jpg" alt="" width="400" height="498"><span class="oc-t"><span class="oc-c"><b>Sosyal Pilim Bitti</b><small><span data-tr>Yeni bir podcast doğuyor</span><span data-en>A new podcast is born</span></small></span></span></span></a>
+      <a class="oc" href="#about" data-w="210" data-h="265" data-r="-3"><span class="oc-in"><img src="giris/sehir.jpg" alt="" width="420" height="530"><span class="oc-t"><span class="oc-c"><b><span data-tr>Hakkımda</span><span data-en>About me</span></b><small><span data-tr>Yolda</span><span data-en>On the road</span></small></span></span></span></a>
+    </div>
+    <button class="or-pause" type="button" aria-pressed="false" aria-label="Hareketi durdur / Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10M15 7v10"/></svg></button>
+    <a class="or-down" href="#about"><span data-tr>Tanışalım</span><span data-en>Say hello</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </section>
 
   <div class="wrap">
-  <div class="about">
+  <div class="about" id="about">
     <img class="me" src="photo.jpg" alt="Berk Raylaz" width="640" height="640">
     <div class="loc">📍 <span data-tr>Ankara / İstanbul</span><span data-en>Ankara / Istanbul, Türkiye</span></div>
   <div class="bio">
@@ -67,6 +79,9 @@ try { if (!sessionStorage.getItem('seen')) { document.documentElement.className 
 
 </main>
 <script src="main.js"></script>
-<script src="motion.js"></script>
+<script src="orbit.js"></script>
+<script src="beam.js"></script>
+<script src="drop.js"></script>
+<script src="motion.js?v=5"></script>
 </body>
 </html>

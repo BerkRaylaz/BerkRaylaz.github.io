@@ -185,8 +185,8 @@
   });
   addEventListener('resize', function () { if (lb.open) { measure(); pos.v = pos.to = cur * (W + GAP); draw(); } });
 
-  // the page takes a light tint from the photos of the event being read
-  var tint = { uws: '#f7e8dc', ac: '#dcedf2', rd: '#f2ead3', tj: '#e9ecee', hb: '#e4eaf6', kp: '#fbecd0' };
+  // the page takes a slight tint from the photos of the event being read
+  var tint = { uws: '#143a3a', ac: '#0b4551', rd: '#16423b', tj: '#123b42', hb: '#10394b', kp: '#1d4339' };
   var evs = document.querySelectorAll('.ev'), wait = 0;
   function paint() {
     var m = innerHeight * 0.55, c = '';

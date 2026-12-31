@@ -1,43 +1,56 @@
 /* Home page only. Shared styles are in style.css */
 :root{--settle:cubic-bezier(.22,1,.36,1)}
 
-/* HOME: opening scene. The landscape grows from a framed picture to the full screen as you scroll (motion.js) */
-.open{position:relative;padding:0;border:0}
-.open.go{height:175vh;height:175svh}
-.open{margin-top:-88px}
-@media(max-width:640px){.open{margin-top:-80px}}
-.open-pin{position:sticky;top:0;height:100vh;height:100svh;min-height:420px;overflow:hidden}
-.open-frame{position:absolute;inset:0;display:grid;place-items:center;border-radius:20px;overflow:hidden;background:#24403f;color:#fff;transform:scale(1.05)} /* 1.05: the round corners end up outside the screen */
-.open.go .open-frame{transform:scale(.62)}
-.open-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 85%}
-.open-text{position:relative;text-align:center;padding:0 20px;margin-top:-15vh}
-.open h1{display:flex;justify-content:center;gap:.2em;font-size:min(19vw,24vh,190px);line-height:.94;text-shadow:0 2px 24px rgba(0,0,0,.28)}
-@media(min-aspect-ratio:5/4){.open h1{font-size:min(12vw,26vh,220px)}}
-.open h1 .ow,.open h1 .ow>span{display:block}
-.open-role{margin-top:20px;font-size:22px;line-height:1.3;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.4)}
-.open-hint{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:var(--t2);font-weight:600;color:var(--muted)}
-.open:not(.go) .open-hint{display:none}
+/* HOME: the name stands still, the work goes round it (orbit.js). Without JS or with reduced motion the ring is simply still. */
+.orbit{position:relative;height:100vh;height:100svh;min-height:560px;margin-top:-88px;padding:0;border:0;overflow:hidden}
+.or-title{position:absolute;left:0;right:0;top:calc(50% + 40px);transform:translateY(-50%);text-align:center;z-index:50;pointer-events:none}
+.or-title h1{font-size:min(10vw,20vh);line-height:.95;white-space:nowrap}
+.or-title h1 i{font-style:normal;color:var(--coral)}
+.or-title p{margin-top:min(2vh,16px);font-size:clamp(16px,1.45vw,24px);line-height:1.3;font-weight:500;color:#55524c}
+.oc{position:absolute;left:0;top:0;display:block;text-decoration:none;color:var(--ink);opacity:0;will-change:transform}
+.ready .oc{opacity:1}
+.oc-in{display:block;border-radius:14px;background:#fff;box-shadow:0 14px 32px rgba(28,27,25,.2);transition:transform .45s cubic-bezier(.3,1.35,.5,1),box-shadow .3s}
+.oc img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;transition:border-radius .2s}
+.oc-in{position:relative;width:100%;height:100%}
+.oc-t{position:absolute;left:6px;right:6px;bottom:6px;padding:8px 11px 9px;border-radius:9px;background:rgba(255,255,255,.96);opacity:0;transform:translateY(8px);transition:opacity .2s,transform .35s cubic-bezier(.3,1.2,.5,1)}
+.oc-t b{display:block;font-size:14px;line-height:1.2}.oc-t small{display:block;margin-top:1px;font-size:12.5px;line-height:1.25;color:#55524c}
+.oc.on .oc-in,.oc:focus-visible .oc-in{transform:translateY(var(--lift,0)) rotate(var(--back)) scale(1.24)}
+.oc.on .oc-in{box-shadow:0 24px 50px rgba(28,27,25,.28)}
+.oc.on .oc-t,.oc:focus-visible .oc-t{opacity:1;transform:none}
+.oc.sm .oc-t{left:50%;right:auto;width:max-content;padding:5px 9px 6px;translate:-50% 0}
+.oc.sm .oc-t b{font-size:11.5px;white-space:nowrap}.oc.sm .oc-t small{display:none}
+.orbit{isolation:isolate}.or-mark{opacity:0}
+.or-down,.or-pause{position:absolute;bottom:24px;z-index:60;display:flex;align-items:center;gap:10px;min-height:48px;border-radius:999px;font-size:var(--t2);font-weight:600;text-decoration:none}
+.or-down{right:max(24px,calc(50vw - 480px));right:32px}
+.or-down svg,.or-pause svg{width:44px;height:44px;padding:11px;border-radius:50%;background:var(--ink);color:#fff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.or-pause{left:32px;border:0;padding:0;background:none;cursor:pointer}
+.or-pause svg{background:#eceae5;color:var(--ink)}
+.or-ink{display:none}
+@media(max-width:680px){.orbit{margin-top:-80px}.or-title h1{font-size:17.5vw}.or-down{right:16px;bottom:16px}.or-pause{left:16px;bottom:16px}.or-down span{display:none!important}.oc-in,.oc img{border-radius:10px}}
+@media(prefers-reduced-motion:reduce){.or-pause{display:none}.oc-in,.oc-t{transition:none}}
+/* B: brush strokes and shapes that follow the mouse */
+.ink .or-ink{display:block;position:absolute;left:50%;top:calc(50% + 34px);width:min(68vw,136vh);transform:translate(-50%,-50%);overflow:visible;z-index:4;pointer-events:none}
+.or-ink path{fill:none;stroke:var(--c);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1100;stroke-dashoffset:1100}
+.ready .or-ink path{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s cubic-bezier(.5,0,.2,1) calc(.7s + var(--n)*.22s)}
+@media(max-width:680px){.ink .or-ink{width:118vw}}
+.or-mark{position:absolute;left:0;top:0;z-index:1;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+
 .about{--me:184px;position:relative;z-index:1}
-.about .me{display:block;width:var(--me);height:var(--me);margin:calc(var(--me)*-.5 - 72px) 0 24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 8px var(--paper)}
+.about .me{display:block;width:var(--me);height:var(--me);margin:0 0 24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 8px var(--paper)}
 .about{padding:72px 0 48px}
 .about .loc{color:var(--muted);font-size:var(--t2)}
 .about .bio{margin-top:14px;max-width:680px;font-size:20px;line-height:1.5;color:#33312d}
 .about .bio p{margin-bottom:14px}
 .about .btns{margin-top:28px}
-@media(max-width:680px){.about{--me:136px;padding:48px 0 32px}.about .me{margin-top:calc(var(--me)*-.5 - 48px)}.open.go .open-frame{transform:scale(.76)}.about .bio{font-size:18px}.open-role{font-size:17px;margin-top:14px}}
-
-@media(prefers-reduced-motion:no-preference){
-  /* home, first visit of the session only: the framed landscape rises, then name and role */
-  .intro .open-pin{animation:in-portrait .8s .15s var(--settle) backwards}
-  .intro .open h1 .ow{overflow:hidden;padding:.1em .06em .2em;margin:-.1em -.06em -.2em}
-  .intro .open h1 .ow>span{animation:in-line .8s .3s var(--settle) backwards}
-  .intro .open h1 .ow+.ow>span{animation-delay:.38s}
-  .intro .open-role,.intro .open-hint{animation:in-text .5s .75s ease-out backwards}
-}
-@keyframes in-portrait{from{opacity:0;translate:0 40px}}
-@keyframes in-line{from{transform:translateY(125%)}}
-@keyframes in-text{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:680px){.about{--me:136px;padding:48px 0 32px}.about .bio{font-size:18px}}
 
 /* buttons that lean towards the mouse: GSAP owns transform, so press feedback moves to scale */
 .btn.magnet{transition:box-shadow .15s}
 .btn.magnet:active{scale:.97!important}
+
+.or-beam{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+@media(max-width:680px){.ink .or-ink{width:112vw;margin-top:-10px}.ink .or-ink path:nth-of-type(1),.ink .or-ink path:nth-of-type(2){transform:translateY(-14px)}.ink .or-title h1{margin-bottom:22px}.ink .or-curl{transform:translateY(108px)}}
+
+/* work that needs context keeps its label visible, on phones too */
+.oc.lbl .oc-t{left:50%;right:auto;bottom:-20px;width:max-content;padding:6px 10px 7px;opacity:1;transform:none;translate:-50% 0;box-shadow:0 4px 14px rgba(28,27,25,.14)}
+.oc.lbl .oc-t b{font-size:12px;white-space:nowrap}.oc.lbl .oc-t small{display:block;font-size:11px;white-space:nowrap}

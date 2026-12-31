@@ -76,3 +76,4 @@
 /* the full-width bands never make the page scroll sideways (visible scrollbars, e.g. Windows) */
 :root[data-theme]{overflow-x:clip}
 :root[data-theme] body[data-page=home] main{overflow-x:clip}
+:root[data-theme] #lb button{background:var(--pop);color:var(--deep)}

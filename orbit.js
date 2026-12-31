@@ -1,4 +1,4 @@
-// Home: photos of the work travel slowly round the name. Pointing at one stops the ring and shows what it is.
+// Home: photos of the work travel slowly round the name. Pointing at one stops the ring and enlarges it.
 (function () {
   var box = document.getElementById('orbit'); if (!box) return;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,9 +51,9 @@
   function hold(c) {
     if (held) held.classList.remove('on');
     held = c;
-    if (c) { // keep the enlarged photo and its caption between the menu and the lower edge
-      var r = c.getBoundingClientRect(), t = c.querySelector('.oc-c'), z = W <= 680 ? 1.45 : 1.24, mid = r.top + r.height / 2;
-      var up = mid - c.offsetHeight / 2 * z - 90, down = innerHeight - 12 - (mid + (c.offsetHeight / 2 + (t ? t.scrollHeight : 0)) * z);
+    if (c) { // keep the enlarged photo between the menu and the lower edge
+      var r = c.getBoundingClientRect(), z = W <= 680 ? 1.45 : 1.24, mid = r.top + r.height / 2;
+      var up = mid - c.offsetHeight / 2 * z - 90, down = innerHeight - 12 - (mid + c.offsetHeight / 2 * z);
       c.style.setProperty('--lift', (down < 0 ? down : up < 0 ? -up : 0).toFixed(1) + 'px');
       c.classList.add('on');
     }
@@ -66,11 +66,8 @@
     if (mouse) { c.addEventListener('pointerenter', function () { hold(c); }); c.addEventListener('pointerleave', function () { hold(null); }); }
     c.addEventListener('focus', function () { if (c.matches(':focus-visible')) hold(c); });
     c.addEventListener('blur', function () { hold(null); });
-    // touch: the first tap shows what the photo is, the second one opens it
-    if (!mouse) c.addEventListener('click', function (e) { if (held !== c) { e.preventDefault(); hold(c); } });
     c.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
-  if (!mouse) document.addEventListener('click', function (e) { if (held && !held.contains(e.target)) hold(null); });
   var pause = box.querySelector('.or-pause');
   pause.addEventListener('click', function () {
     paused = !paused; pause.setAttribute('aria-pressed', paused);

@@ -1,4 +1,4 @@
-// Glass folders on the projects page: assemble on scroll, lean toward the mouse, open to show the files.
+// Glass folders on the projects page: assemble on scroll, lean toward the mouse, open to show the files. Two clicks go inside.
 (function () {
   var all = [].slice.call(document.querySelectorAll('.fo'));
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,12 +23,32 @@
     all.forEach(function (o) { set(o, o === f && open); }); // one open at a time
   }
 
+  // one click opens and enlarges a folder, a second one right after it goes inside
+  var TWICE = 400, last = { f: null, t: 0, x: 0, y: 0 }, shut = 0;
+  function press(f, e) {
+    clearTimeout(shut);
+    if (!e.isTrusted || !e.detail) { toggle(f); return; } // keyboard, or closed by the row
+    last = { f: f, t: e.timeStamp, x: e.clientX, y: e.clientY };
+    if (f.classList.contains('open')) shut = setTimeout(function () { toggle(f); }, TWICE - 80); // waits, so a double click doesn't blink
+    else toggle(f);
+  }
+  function inside(f) {
+    clearTimeout(shut); last.f = null;
+    f.classList.add('go'); setTimeout(function () { f.classList.remove('go'); }, 1200);
+    f.querySelector('.fo-text a').click();
+  }
+  document.addEventListener('click', function (e) {
+    if (!last.f || !e.isTrusted || !e.detail) return;
+    if (e.timeStamp - last.t > TWICE || Math.hypot(e.clientX - last.x, e.clientY - last.y) > 24) return;
+    e.preventDefault(); e.stopImmediatePropagation(); inside(last.f); // whatever has moved under the pointer meanwhile
+  }, true);
+
   all.forEach(function (f) {
     var stage = f.querySelector('.fo-stage'), front = f.querySelector('.fo-front');
     frost(f);
     set(f, false);
-    f.querySelector('.fo-btn').addEventListener('click', function () { toggle(f); });
-    f.querySelector('.fo-back').addEventListener('click', function () { toggle(f); });
+    f.querySelector('.fo-btn').addEventListener('click', function (e) { press(f, e); });
+    f.querySelector('.fo-back').addEventListener('click', function (e) { press(f, e); });
     if (!mouse || calm) return;
     stage.addEventListener('pointermove', function (e) {
       var r = stage.getBoundingClientRect();

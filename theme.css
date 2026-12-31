@@ -9,7 +9,6 @@
 /* menu */
 :root[data-theme] body .bar{background:color-mix(in srgb,var(--d-up) 94%,transparent);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 0 0 1px rgba(251,244,234,.1)}
 :root[data-theme] body .links a.active{background:rgba(251,244,234,.14)}
-:root[data-theme] body .links a.cv{background:rgba(251,244,234,.18)}
 :root[data-theme] body .cv svg{background:var(--ink);color:var(--d-bg)}
 :root[data-theme] body .lang::before{background:rgba(251,244,234,.12)}
 :root[data-theme] body .lang button{color:var(--soft)}
@@ -38,8 +37,7 @@
 /* 30: menu, About, contact */
 :root[data-theme=aqua] body .bar{--ink:var(--deep);--soft:var(--deep);--coral:var(--deep);background:var(--aqua);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 :root[data-theme=aqua] body .links a.active,:root[data-theme=aqua] body .lang::before{background:rgba(5,40,44,.13)}
-:root[data-theme=aqua] body .links a.cv{background:var(--pop)}
-:root[data-theme=aqua] body .cv svg{background:var(--deep);color:var(--pop)}
+:root[data-theme=aqua] body .cv svg{background:var(--deep);color:var(--aqua)}
 :root[data-theme=aqua] body .lang button.on{color:var(--aqua)}
 @media(hover:hover){:root[data-theme=aqua] body .links a:not(.active):not(.cv):hover{background:rgba(5,40,44,.08)}}
 :root[data-theme=aqua] .about{--ink:var(--deep);--muted:#0d4349;color:var(--deep);background:var(--aqua);box-shadow:0 0 0 100vmax var(--aqua);clip-path:inset(0 -100vmax);padding-bottom:72px;margin-bottom:56px}

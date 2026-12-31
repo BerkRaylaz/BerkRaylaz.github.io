@@ -21,8 +21,9 @@ nav.top{position:sticky;top:0;z-index:20;height:88px;padding:12px 12px 0;pointer
 .links{display:flex;align-items:center;gap:4px;font-size:16px;font-weight:600}
 .links a{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:999px;text-decoration:none;color:var(--ink);transition:background-color .25s,transform .2s ease-out}
 .links a.active{background:#eceae5}
-.links a.cv{gap:10px;margin-left:6px;padding-right:6px;background:#e2dfd8}
-.cv svg{width:32px;height:32px;padding:9px;border-radius:50%;background:#fff;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:background-color .25s,color .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+/* CV is a way out, not a page: no fill, always with its arrow */
+.links a.cv{gap:8px;padding-right:8px}
+.cv svg{width:32px;height:32px;padding:9px;border-radius:50%;background:#eceae5;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:background-color .25s,color .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}
 /* TR | EN: two halves of one switch, the dark thumb slides to the chosen side */
 .lang{position:relative;z-index:0;display:flex;margin-left:6px}
 .lang::before{content:"";position:absolute;z-index:-2;inset:0;border-radius:999px;background:#eceae5}
@@ -37,12 +38,15 @@ html[lang=en] .lang::after{transform:translateX(100%)}
 @media(max-width:640px){
   nav.top{height:80px;padding:10px 10px 0}
   .bar{height:58px;padding:0 8px 0 9px;gap:2px}
-  .links a.hide-sm,.cv svg{display:none}
+  .links a.hide-sm{display:none}
+  .links .cv svg{width:12px;height:12px;padding:0;border-radius:0;background:none!important;color:inherit!important;stroke-width:2.2;overflow:visible}
   .brand{padding:0 4px 0 10px;font-size:25px}
-  .links{gap:1px;font-size:14.5px}.links a{padding:0 8px}.links a.cv{margin-left:2px;padding:0 11px}
+  .links{gap:1px;font-size:14.5px}.links a{padding:0 8px}.links a.cv{gap:4px;padding:0 8px}
   .lang{margin-left:3px}.lang button{width:35px}
 }
-@media(max-width:380px){.brand{font-size:21px;padding:0 2px 0 7px}.links{gap:0;font-size:13px}.links a{padding:0 5px}.links a.cv{padding:0 8px}.lang button{width:31px;font-size:12px}}
+@media(max-width:400px){.links a{padding:0 6.5px}.links a.cv{padding:0 6.5px}}
+@media(max-width:380px){.brand{font-size:21px;padding:0 2px 0 7px}.links{gap:0;font-size:13px}.links a{padding:0 5px}.links a.cv{gap:3px;padding:0 4px}.links .cv svg{width:10px;height:10px}.lang button{width:31px;font-size:12px}}
+@media(max-width:335px){.links{font-size:12px}.links a{padding:0 4px}.links a.cv{padding:0 3px}}
 
 /* page change: a drop closes over the page and opens on the next one (wipe.js) */
 #wipe{position:fixed;inset:0;width:100%;height:100%;z-index:9999;display:block}

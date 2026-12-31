@@ -24,6 +24,43 @@
   function fromHash() { var r = location.hash && document.getElementById(location.hash.slice(1)); if (r && r.classList.contains('b-row')) { set(r, true); r.classList.add('in'); requestAnimationFrame(function () { r.scrollIntoView(); }); } }
   addEventListener('hashchange', fromHash); addEventListener('load', fromHash);
 
+  /* photo strips: arrows at both ends, a bar to drag, and the strip itself follows the mouse */
+  [].forEach.call(document.querySelectorAll('.b-film'), function (film) {
+    var ctl = document.createElement('div'); ctl.className = 'b-ctl';
+    ctl.innerHTML = '<button type="button" aria-label="Önceki fotoğraflar / Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="b-track" aria-hidden="true"><i></i></div><button type="button" aria-label="Sonraki fotoğraflar / Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
+    film.after(ctl);
+    var prev = ctl.firstChild, next = ctl.lastChild, track = ctl.querySelector('.b-track'), thumb = track.firstChild, grab = null, pull = null, moved = false, glide = 0;
+    function room() { return film.scrollWidth - film.clientWidth; }
+    function paint() {
+      var r = room(), w = Math.max(48, track.clientWidth * film.clientWidth / film.scrollWidth), t = r > 0 ? film.scrollLeft / r : 0;
+      ctl.hidden = r < 4; thumb.style.width = w + 'px'; thumb.style.transform = 'translateX(' + (t * (track.clientWidth - w)).toFixed(1) + 'px)';
+      prev.disabled = film.scrollLeft < 3; next.disabled = film.scrollLeft > r - 3;
+    }
+    function free(on) { film.style.scrollSnapType = on ? 'none' : ''; }
+    function slide(to) {
+      cancelAnimationFrame(glide); to = Math.max(0, Math.min(room(), to)); var from = film.scrollLeft, t0 = performance.now(); free(true);
+      (function step() { var t = calm ? 1 : Math.min(1, (performance.now() - t0) / 520); film.scrollLeft = from + (to - from) * (1 - Math.pow(1 - t, 3)); if (t < 1) glide = requestAnimationFrame(step); else free(false); })();
+    }
+    function stops() { var pad = parseFloat(getComputedStyle(film).paddingLeft), l = film.getBoundingClientRect().left; return [].map.call(film.children, function (c) { return c.getBoundingClientRect().left - l + film.scrollLeft - pad; }); }
+    next.addEventListener('click', function () { var s = stops().filter(function (x) { return x > film.scrollLeft + 8; }); slide(s.length ? s[0] : room()); });
+    prev.addEventListener('click', function () { var s = stops().filter(function (x) { return x < film.scrollLeft - 8; }); slide(s.length ? s[s.length - 1] : 0); });
+    track.addEventListener('pointerdown', function (e) {
+      if (e.button) return; e.preventDefault(); cancelAnimationFrame(glide); track.setPointerCapture(e.pointerId); free(true);
+      var b = thumb.getBoundingClientRect(); grab = e.clientX >= b.left && e.clientX <= b.right ? e.clientX - b.left : b.width / 2; drag(e); track.classList.add('held');
+    });
+    function drag(e) { var b = track.getBoundingClientRect(), w = thumb.offsetWidth; film.scrollLeft = Math.max(0, Math.min(1, (e.clientX - b.left - grab) / (b.width - w))) * room(); }
+    track.addEventListener('pointermove', function (e) { if (grab !== null) drag(e); });
+    function drop() { if (grab === null) return; grab = null; track.classList.remove('held'); free(false); }
+    track.addEventListener('pointerup', drop); track.addEventListener('pointercancel', drop);
+    film.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    film.addEventListener('pointerdown', function (e) { moved = false; if (e.pointerType === 'mouse' && !e.button) { cancelAnimationFrame(glide); pull = { x: e.clientX, left: film.scrollLeft }; } });
+    addEventListener('pointermove', function (e) { if (!pull) return; var d = e.clientX - pull.x; if (!moved && Math.abs(d) < 6) return; moved = true; free(true); film.classList.add('held'); film.scrollLeft = pull.left - d; });
+    addEventListener('pointerup', function () { if (!pull) return; pull = null; film.classList.remove('held'); if (moved) { free(false); setTimeout(function () { moved = false; }, 0); } });
+    film.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true); // a pull is not a click
+    film.addEventListener('scroll', paint, { passive: true });
+    new ResizeObserver(paint).observe(film); paint();
+  });
+
   /* planes unfold when seen */
   var iso = document.querySelector('.b-iso');
   if (iso && !calm && 'IntersectionObserver' in window) { iso.classList.add('flat'); new IntersectionObserver(function (e, io) { if (e[0].isIntersecting) { io.disconnect(); iso.classList.remove('flat'); } }, { threshold: 0.45 }).observe(iso); }
